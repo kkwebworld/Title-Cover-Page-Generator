@@ -146,9 +146,28 @@
     #previewViewport {
       width: 100%;
       max-width: 100%;
+      max-height: calc(100vh - 120px);
       overflow-x: auto;
-      overflow-y: visible;
+      overflow-y: auto;
+      overscroll-behavior: contain; /* Stop scrolling once top or bottom is reached */
       position: relative;
+      scroll-behavior: smooth;
+    }
+
+    #previewViewport::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    #previewViewport::-webkit-scrollbar-track {
+      background: rgba(0, 0, 0, 0.03);
+      border-radius: 4px;
+    }
+    #previewViewport::-webkit-scrollbar-thumb {
+      background: rgba(0, 0, 0, 0.18);
+      border-radius: 4px;
+    }
+    #previewViewport::-webkit-scrollbar-thumb:hover {
+      background: rgba(0, 0, 0, 0.35);
     }
 
     #previewScaleWrapper {
@@ -873,7 +892,7 @@
     </section>
 
     <!-- RIGHT PANEL: ACCURATE LIVE PREVIEW -->
-    <section class="lg:col-span-7 w-full min-w-0 flex flex-col items-center relative z-10">
+    <section class="lg:col-span-7 w-full min-w-0 flex flex-col items-center relative z-10 lg:sticky lg:top-[68px] lg:self-start">
       
       <!-- Preview Toolbar with Mode badges and Zoom controls -->
       <div id="previewToolbar" class="mb-3 text-xs font-medium text-slate-500 flex items-center justify-between w-full no-print flex-wrap gap-2 bg-white/80 backdrop-blur-xs p-2.5 rounded-xl border border-slate-200/80 shadow-2xs">
@@ -900,7 +919,7 @@
       </div>
 
       <!-- Preview Viewport: Constrained container with internal scroll if needed -->
-      <div id="previewViewport" class="w-full max-w-full overflow-x-auto overflow-y-visible p-2 sm:p-4 rounded-2xl bg-slate-200/50 border border-slate-200 flex justify-center items-start min-h-[500px]">
+      <div id="previewViewport" class="w-full max-w-full overflow-x-auto overflow-y-auto overscroll-contain p-2 sm:p-4 rounded-2xl bg-slate-200/50 border border-slate-200 flex justify-center items-start min-h-[480px] max-h-[calc(100vh-125px)]">
         <!-- Scaled wrapper that matches exact visual dimensions -->
         <div id="previewScaleWrapper" class="relative flex-shrink-0 transition-all duration-150 ease-out" style="overflow: visible;">
           <!-- Printable Document Sheet (A4 / Legal / Letter / etc.) -->
@@ -1295,8 +1314,11 @@
       let zoom = 1.0;
       if (previewZoomMode === 'fit') {
         const availableWidth = viewport.clientWidth > 0 ? viewport.clientWidth - 32 : 720;
+        const availableHeight = viewport.clientHeight > 0 ? viewport.clientHeight - 32 : (window.innerHeight - 170);
         if (availableWidth > 0 && sheetWidthPx > 0) {
-          zoom = Math.min(1.0, availableWidth / sheetWidthPx);
+          const fitWidthZoom = availableWidth / sheetWidthPx;
+          const fitHeightZoom = (availableHeight > 0 && sheetHeightPx > 0) ? (availableHeight / sheetHeightPx) : fitWidthZoom;
+          zoom = Math.min(1.0, fitWidthZoom, fitHeightZoom);
         }
       } else if (typeof previewZoomMode === 'number') {
         zoom = previewZoomMode;
@@ -2873,6 +2895,8 @@
         const unitNumber = document.getElementById('unitNumberInput') ? document.getElementById('unitNumberInput').value.trim() : '';
         const deedNoLabel = (document.getElementById('deedNoLabelInput') && document.getElementById('deedNoLabelInput').value.trim()) ? document.getElementById('deedNoLabelInput').value.trim() : "DOCUMENT NO.";
         const deedNo = document.getElementById('deedNoInput') ? document.getElementById('deedNoInput').value.trim() : '';
+        const deedNoBlank = `<span class="inline-block min-w-[15ch]">&nbsp;</span>`;
+        const deedNoInline = deedNo ? `<strong>${deedNo}</strong>` : deedNoBlank;
         const dateLabel = (document.getElementById('dateLabelInput') && document.getElementById('dateLabelInput').value.trim()) ? document.getElementById('dateLabelInput').value.trim() : "Date";
         const rawDate = document.getElementById('dateInput') ? document.getElementById('dateInput').value : '';
         const formattedDate = formatDateString(rawDate);
@@ -2936,9 +2960,7 @@
                       <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight uppercase font-serif-title leading-snug min-h-[28px]" style="color: ${state.colorText};">
                         ${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}
                       </h2>
-                      <p class="text-xs sm:text-sm mt-1 leading-relaxed font-normal max-w-md ml-auto whitespace-pre-line min-h-[18px]">
-                        ${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}
-                      </p>
+                      <p class="text-xs sm:text-sm mt-1 leading-relaxed font-normal max-w-md ml-auto whitespace-pre-line min-h-[18px]">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                     </div>
                   </div>
 
@@ -2971,9 +2993,7 @@
                       <div class="col-span-4 p-3.5 bg-slate-100/90 border-r font-semibold text-xs sm:text-sm uppercase tracking-wide flex items-start" style="border-color: ${state.colorAccent};">
                         ${propLabel}
                       </div>
-                      <div class="col-span-8 p-3.5 text-xs sm:text-sm font-semibold leading-relaxed whitespace-pre-line min-h-[42px]">
-                        ${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}
-                      </div>
+                      <div class="col-span-8 p-3.5 text-xs sm:text-sm font-semibold leading-relaxed whitespace-pre-line min-h-[42px]">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
                     </div>
 
                     <div class="grid grid-cols-12 border-b" style="border-color: ${state.colorAccent};">
@@ -2996,12 +3016,8 @@
 
                     ${remarks ? `
                       <div class="grid grid-cols-12 border-t bg-slate-50/50" style="border-color: ${state.colorAccent};">
-                        <div class="col-span-4 p-3 bg-slate-100/90 border-r font-semibold text-xs uppercase tracking-wide flex items-start" style="border-color: ${state.colorAccent};">
-                          ${remarksLabel}
-                        </div>
-                        <div class="col-span-8 p-3 text-xs sm:text-sm whitespace-pre-line leading-relaxed font-medium">
-                          ${remarks}
-                        </div>
+                        <div class="col-span-4 p-3 bg-slate-100/90 border-r font-semibold text-xs uppercase tracking-wide flex items-center" style="border-color: ${state.colorAccent};">${remarksLabel}</div>
+                        <div class="col-span-8 p-3 text-xs sm:text-sm whitespace-pre-line leading-relaxed font-medium flex items-center">${remarks}</div>
                       </div>
                     ` : ''}
                   </div>
@@ -3024,7 +3040,7 @@
                       <div class="font-bold text-sm min-h-[18px]" style="color: ${state.colorAccent};">${unitNumber || deedNo}</div>
                     </div>
                     <div class="border-2 rounded-xl px-3.5 py-1 min-w-[170px] text-left text-xs space-y-0.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
-                      <div class="flex justify-between font-bold text-[11px]"><span>${deedNoLabel}:</span> <span>${deedNo}</span></div>
+                      <div class="flex justify-between gap-2 font-bold text-[11px]"><span>${deedNoLabel}:</span> ${deedNoInline}</div>
                       <div class="flex justify-between font-bold text-[11px]"><span>${dateLabel}:</span> <span>${formattedDate}</span></div>
                     </div>
                   </div>
@@ -3070,8 +3086,8 @@
                 </div>
 
                 ${remarks ? `
-                  <div class="border rounded-lg p-2.5 text-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
-                    <span class="font-bold">${remarksLabel}:</span> ${remarks}
+                  <div class="border rounded-lg p-2.5 text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <span class="font-bold">${remarksLabel}:</span> <span>${remarks}</span>
                   </div>
                 ` : ''}
               </div>
@@ -3097,7 +3113,7 @@
                 <p class="text-xs text-white/80 leading-relaxed">${firmAddress || `<span class="text-white/60 italic">${ph.phFirmAddress}</span>`}</p>
               </div>
               <div class="space-y-4 pt-6 border-t border-white/20 text-xs text-white/90">
-                <div><span class="text-[10px] uppercase tracking-widest text-white/70 block font-bold">${deedNoLabel}</span><span class="font-bold text-sm text-white">${deedNo || '—'}</span></div>
+                <div><span class="text-[10px] uppercase tracking-widest text-white/70 block font-bold">${deedNoLabel}</span><span class="font-bold text-sm text-white inline-block min-w-[15ch] min-h-[20px]">${deedNo || '&nbsp;'}</span></div>
                 <div><span class="text-[10px] uppercase tracking-widest text-white/70 block font-bold">${dateLabel}</span><span class="font-bold text-sm text-white">${formattedDate || '—'}</span></div>
               </div>
             </div>
@@ -3122,7 +3138,7 @@
                   </div>
                 </div>
               </div>
-              ${remarks ? `<div class="p-3 border rounded-lg text-xs mt-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+              ${remarks ? `<div class="p-3 border rounded-lg text-xs mt-4 flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
               <div></div>
             </div>
           `;
@@ -3143,7 +3159,7 @@
                       </div>
                     </div>
                     <div class="text-right border-l-2 border-slate-300 pl-3 text-xs font-semibold">
-                      <div>${deedNoLabel}: <strong>${deedNo}</strong></div>
+                      <div>${deedNoLabel}: ${deedNoInline}</div>
                       <div>${dateLabel}: <strong>${formattedDate}</strong></div>
                     </div>
                   </div>
@@ -3165,7 +3181,7 @@
                     </div>
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="p-2.5 border text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3187,7 +3203,7 @@
                   <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
                   <div class="w-12 h-0.5 mx-auto mt-1.5" style="background-color: ${state.colorAccent};"></div>
                   <div class="mt-2 text-xs font-semibold text-slate-600">
-                    <span>${deedNoLabel}: <strong>${deedNo || '—'}</strong></span> • 
+                    <span>${deedNoLabel}: ${deedNoInline}</span> • 
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
@@ -3207,7 +3223,7 @@
                     <div class="text-sm font-bold mt-0.5">${p2Html}</div>
                   </div>
                 </div>
-                ${remarks ? `<div class="text-xs text-slate-600 max-w-md mx-auto"><em>${remarksLabel}:</em> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="text-xs text-slate-600 max-w-md mx-auto flex items-center justify-center text-center gap-1.5 flex-wrap"><em>${remarksLabel}:</em> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3228,7 +3244,7 @@
               </div>
               <div class="px-8 py-2.5 flex justify-between items-center shadow-md bg-slate-900 text-white">
                 <h1 class="text-lg font-bold uppercase tracking-wider font-cinzel">${docTitle}</h1>
-                <div class="text-xs font-semibold tracking-wide">${deedNo ? `${deedNoLabel}: <span class="font-bold underline">${deedNo}</span>` : ''}</div>
+                <div class="text-xs font-semibold tracking-wide">${deedNoLabel}: <span class="font-bold ${deedNo ? 'underline' : 'inline-block min-w-[15ch]'}">${deedNo || '&nbsp;'}</span></div>
               </div>
               <div class="p-8 space-y-5">
                 <div class="flex justify-between items-center py-1.5 border-b border-slate-200 text-xs">
@@ -3252,7 +3268,7 @@
               </div>
             </div>
             <div class="px-8 pb-6">
-              ${remarks ? `<div class="p-2.5 border rounded-lg text-xs mb-3 font-medium" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+              ${remarks ? `<div class="p-2.5 border rounded-lg text-xs mb-3 font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
             </div>
           `;
         }
@@ -3276,7 +3292,7 @@
                 <div class="my-3 text-center">
                   <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
                   <div class="text-xs font-bold text-slate-700 mt-1">
-                    <span>${deedNoLabel}: <strong>${deedNo || '—'}</strong></span> | 
+                    <span>${deedNoLabel}: ${deedNoInline}</span> | 
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
@@ -3294,7 +3310,7 @@
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
                 </div>
-                ${remarks ? `<div class="text-xs border-t pt-1.5 font-medium" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="text-xs border-t pt-1.5 font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3322,12 +3338,10 @@
                       <h1 class="text-xl font-black uppercase font-cinzel tracking-wider">${docTitle}</h1>
                     </div>
                     <div class="flex items-center gap-2.5 shrink-0">
-                      ${deedNo ? `
-                        <div class="border border-white/20 bg-white/10 px-3 py-1 rounded-lg text-right">
-                          <span class="text-[9px] uppercase tracking-wider text-white/70 block">${deedNoLabel}</span>
-                          <span class="text-sm font-bold">${deedNo}</span>
-                        </div>
-                      ` : ''}
+                      <div class="border border-white/20 bg-white/10 px-3 py-1 rounded-lg text-right">
+                        <span class="text-[9px] uppercase tracking-wider text-white/70 block">${deedNoLabel}</span>
+                        <span class="text-sm font-bold inline-block min-w-[15ch]">${deedNo || '&nbsp;'}</span>
+                      </div>
                       <div class="border border-white/20 bg-white/10 px-3 py-1 rounded-lg text-right">
                         <span class="text-[9px] uppercase tracking-wider text-white/70 block">${dateLabel}</span>
                         <span class="text-sm font-bold">${formattedDate || '—'}</span>
@@ -3349,7 +3363,7 @@
                     </div>
                   </div>
                 </div>
-                ${remarks ? `<div class="rounded-lg p-2.5 shadow-2xs border text-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="rounded-lg p-2.5 shadow-2xs border text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3372,7 +3386,7 @@
                   <div class="flex justify-between items-baseline mb-5 border-b pb-2.5" style="border-color: ${state.colorAccent};">
                     <h1 class="text-xl font-black uppercase tracking-wide font-cinzel" style="color: ${state.colorAccent};">${docTitle}</h1>
                     <div class="text-xs font-mono font-bold text-slate-700">
-                      <span>${deedNoLabel}: <strong>${deedNo || '—'}</strong></span> | 
+                      <span>${deedNoLabel}: ${deedNoInline}</span> | 
                       <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                     </div>
                   </div>
@@ -3391,7 +3405,7 @@
                     </div>
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs font-medium" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="p-2.5 border text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3412,7 +3426,7 @@
                     <h1 class="text-2xl font-black uppercase tracking-widest font-cinzel mt-1.5" style="color: ${state.colorAccent};">${docTitle}</h1>
                   </div>
                   <div class="inline-flex gap-5 text-xs border-y py-1 px-5 font-semibold" style="border-color: ${state.colorAccent};">
-                    <span>${deedNoLabel}: <strong>${deedNo || '—'}</strong></span>
+                    <span>${deedNoLabel}: ${deedNoInline}</span>
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
@@ -3430,7 +3444,7 @@
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2 rounded text-xs font-medium mx-2 border" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="p-2 rounded text-xs font-medium mx-2 border flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3457,7 +3471,7 @@
                   <div class="space-y-4 font-sans">
                     <div class="grid grid-cols-12 border-t pt-2.5" style="border-color: ${state.colorAccent};">
                       <div class="col-span-4 text-xs font-mono uppercase text-slate-400">${deedNoLabel}</div>
-                      <div class="col-span-8 text-sm font-bold">${deedNo || '—'}</div>
+                      <div class="col-span-8 text-sm font-bold">${deedNo || '&nbsp;'}</div>
                     </div>
                     <div class="grid grid-cols-12 border-t pt-2.5" style="border-color: ${state.colorAccent};">
                       <div class="col-span-4 text-xs font-mono uppercase text-slate-400">${dateLabel}</div>
@@ -3477,7 +3491,7 @@
                     </div>
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs font-mono" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="p-2.5 border text-xs font-mono flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
@@ -3496,7 +3510,7 @@
                   <div class="my-4">
                     <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
                     <div class="mt-1.5 text-xs font-semibold">
-                      <span>${deedNoLabel}: <strong>${deedNo || '—'}</strong></span> | 
+                      <span>${deedNoLabel}: ${deedNoInline}</span> | 
                       <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                     </div>
                   </div>
@@ -3515,7 +3529,7 @@
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2 text-xs rounded font-medium border" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> ${remarks}</div>` : ''}
+                ${remarks ? `<div class="p-2 text-xs rounded font-medium border flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 <div></div>
               </div>
             </div>
