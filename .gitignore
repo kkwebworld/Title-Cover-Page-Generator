@@ -1,0 +1,17 @@
+# Local backups & scratch files
+bak/
+* - bak*.html
+* - pre_pull.html
+index (*).html
+
+# User-exported JSON templates & local sample data
+*.json
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo

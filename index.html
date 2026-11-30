@@ -790,8 +790,23 @@
             <div>
               <label for="dateLabelInput" class="block text-[11px] font-semibold text-slate-500 mb-1">Date Label</label>
               <input type="text" id="dateLabelInput" onfocus="this.select()" class="w-full px-3 py-1.5 text-xs rounded-md border border-slate-300 mb-1 text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-500" value="Date of Execution" oninput="updatePreview()">
-              <input type="date" id="dateInput" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800" oninput="updatePreview()">
+              <input type="date" id="dateInput" class="w-full px-3 py-2 text-sm rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-slate-800" oninput="state.date = this.value; updatePreview()">
             </div>
+          </div>
+
+          <div>
+            <label for="dateFormatSelect" class="block text-[11px] font-semibold text-slate-500 mb-1">Date Format</label>
+            <select id="dateFormatSelect" class="w-full px-3 py-1.5 text-xs font-medium rounded-lg border border-slate-300 bg-white text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500" onchange="state.dateFormat = this.value; updatePreview()">
+              <option value="long">Month DD, YYYY (e.g., November 30, 2026)</option>
+              <option value="dd-mm-yyyy">DD-MM-YYYY (e.g., 30-11-2026)</option>
+              <option value="dd/mm/yyyy">DD/MM/YYYY (e.g., 30/11/2026)</option>
+              <option value="dd.mm.yyyy">DD.MM.YYYY (e.g., 30.11.2026)</option>
+              <option value="dd-mmm-yyyy">DD-MMM-YYYY (e.g., 30-Nov-2026)</option>
+              <option value="dd mmm yyyy">DD MMM YYYY (e.g., 30 Nov 2026)</option>
+              <option value="dd mmmm yyyy">DD MMMM YYYY (e.g., 30 November 2026)</option>
+              <option value="yyyy-mm-dd">YYYY-MM-DD (e.g., 2026-11-30)</option>
+              <option value="mm/dd/yyyy">MM/DD/YYYY (e.g., 11/30/2026)</option>
+            </select>
           </div>
         </div>
 
@@ -1314,7 +1329,8 @@
       let zoom = 1.0;
       if (previewZoomMode === 'fit') {
         const availableWidth = viewport.clientWidth > 0 ? viewport.clientWidth - 32 : 720;
-        const availableHeight = viewport.clientHeight > 0 ? viewport.clientHeight - 32 : (window.innerHeight - 170);
+        const maxViewportHeight = Math.max(480, window.innerHeight - 125);
+        const availableHeight = maxViewportHeight - 32;
         if (availableWidth > 0 && sheetWidthPx > 0) {
           const fitWidthZoom = availableWidth / sheetWidthPx;
           const fitHeightZoom = (availableHeight > 0 && sheetHeightPx > 0) ? (availableHeight / sheetHeightPx) : fitWidthZoom;
@@ -1971,6 +1987,7 @@
       deedNo: "",
       dateLabel: "Date of Execution",
       date: new Date().toISOString().split('T')[0],
+      dateFormat: "long",
       propertyDescLabel: "Property Description",
       propertyDesc: "",
       firstPartyLabel: "Seller / Vendor",
@@ -2477,7 +2494,12 @@
       try {
         const parts = dateStr.split('-');
         if (parts.length === 3) {
-          const date = new Date(parts[0], parts[1] - 1, parts[2]);
+          const yyyy = parts[0];
+          const mm = parts[1].padStart(2, '0');
+          const dd = parts[2].padStart(2, '0');
+          const date = new Date(yyyy, parseInt(mm, 10) - 1, parseInt(dd, 10));
+          const fmt = state.dateFormat || 'long';
+
           let locale = 'en-US';
           if (state.lang === 'gu') locale = 'gu-IN';
           if (state.lang === 'hi') locale = 'hi-IN';
@@ -2487,11 +2509,22 @@
           if (state.lang === 'kn') locale = 'kn-IN';
           if (state.lang === 'bn') locale = 'bn-IN';
           if (state.lang === 'pa') locale = 'pa-IN';
-          return date.toLocaleDateString(locale, {
-            year: 'numeric',
-            month: 'long',
-            day: 'numeric'
-          });
+
+          const shortMonth = date.toLocaleDateString(locale, { month: 'short' });
+          const longMonth = date.toLocaleDateString(locale, { month: 'long' });
+
+          const formats = {
+            'dd-mm-yyyy': `${dd}-${mm}-${yyyy}`,
+            'dd/mm/yyyy': `${dd}/${mm}/${yyyy}`,
+            'dd.mm.yyyy': `${dd}.${mm}.${yyyy}`,
+            'dd-mmm-yyyy': `${dd}-${shortMonth}-${yyyy}`,
+            'dd mmm yyyy': `${dd} ${shortMonth} ${yyyy}`,
+            'dd mmmm yyyy': `${dd} ${longMonth} ${yyyy}`,
+            'yyyy-mm-dd': `${yyyy}-${mm}-${dd}`,
+            'mm/dd/yyyy': `${mm}/${dd}/${yyyy}`,
+            'long': date.toLocaleDateString(locale, { year: 'numeric', month: 'long', day: 'numeric' })
+          };
+          return formats[fmt] || formats['long'];
         }
         return dateStr;
       } catch (e) {
@@ -2780,6 +2813,7 @@
         deedNo: "",
         dateLabel: "Date of Execution",
         date: new Date().toISOString().split('T')[0],
+        dateFormat: "long",
         propertyDescLabel: "Property Description",
         propertyDesc: "",
         firstPartyLabel: "Seller / Vendor",
@@ -2832,6 +2866,9 @@
       document.getElementById('deedNoInput').value = state.deedNo;
       document.getElementById('dateLabelInput').value = state.dateLabel;
       document.getElementById('dateInput').value = state.date;
+      if (document.getElementById('dateFormatSelect')) {
+        document.getElementById('dateFormatSelect').value = state.dateFormat || 'long';
+      }
       document.getElementById('propertyDescLabelInput').value = state.propertyDescLabel;
       document.getElementById('propertyDescInput').value = state.propertyDesc;
       document.getElementById('firstPartyLabelInput').value = state.firstPartyLabel;
@@ -3548,7 +3585,7 @@
       handleColorChange();
       handleLayoutChange(state.layoutTheme);
       applyPageDimensions();
-      updatePreviewScale();
+      setPreviewZoom('fit');
       const vp = document.getElementById('previewViewport');
       if (vp && typeof ResizeObserver !== 'undefined') {
         new ResizeObserver(() => {
