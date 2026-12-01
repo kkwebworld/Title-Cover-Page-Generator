@@ -319,6 +319,85 @@
       border-bottom-left-radius: 0px;
     }
 
+    .frame-corner-brackets {
+      border: 2px solid var(--theme-accent);
+      border-top-width: 7px;
+      border-bottom-width: 7px;
+      padding: 6px;
+    }
+    .frame-corner-brackets .frame-inner {
+      border: 1.5px solid var(--theme-accent);
+      outline: 1px solid var(--theme-accent);
+      outline-offset: -6px;
+    }
+
+    .frame-notarial-dotted {
+      border: 4px solid var(--theme-accent);
+      border-radius: 10px;
+      padding: 6px;
+    }
+    .frame-notarial-dotted .frame-inner {
+      border: 2px dotted var(--theme-accent);
+      border-radius: 6px;
+    }
+
+    .frame-top-bottom-bars {
+      border-top: 10px solid var(--theme-accent);
+      border-bottom: 10px solid var(--theme-accent);
+      border-left: 1.5px solid var(--theme-accent);
+      border-right: 1.5px solid var(--theme-accent);
+      padding: 6px;
+    }
+    .frame-top-bottom-bars .frame-inner {
+      border: 1px solid #cbd5e1;
+    }
+
+    .frame-art-deco {
+      border: 3px double var(--theme-accent);
+      outline: 3px solid var(--theme-accent);
+      outline-offset: -9px;
+      padding: 12px;
+    }
+    .frame-art-deco .frame-inner {
+      border: 1px solid var(--theme-accent);
+    }
+
+    .frame-bold-inset {
+      border: 6px solid var(--theme-accent);
+      padding: 6px;
+    }
+    .frame-bold-inset .frame-inner {
+      border: 1.5px solid var(--theme-accent);
+    }
+
+    .frame-dashed-legal {
+      border: 2px solid var(--theme-accent);
+      padding: 5px;
+    }
+    .frame-dashed-legal .frame-inner {
+      border: 1.5px dashed var(--theme-accent);
+    }
+
+    .frame-right-pillar {
+      border: 2px solid var(--theme-accent);
+      border-right: 9px solid var(--theme-accent);
+      padding: 6px;
+    }
+    .frame-right-pillar .frame-inner {
+      border: 1px solid #cbd5e1;
+    }
+
+    .frame-soft-elevated {
+      border: 2px solid var(--theme-accent);
+      border-radius: 14px;
+      padding: 6px;
+      box-shadow: inset 0 0 0 2px rgba(15, 23, 42, 0.04);
+    }
+    .frame-soft-elevated .frame-inner {
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+    }
+
     .frame-none {
       border: none;
       padding: 0;
@@ -405,6 +484,14 @@
               <option value="layout-notarial-ribbon">Notarial Certificate</option>
               <option value="layout-minimalist-swiss">Swiss Minimalist</option>
               <option value="layout-regal-emerald">Regal Heritage</option>
+              <option value="layout-royal-arch">Royal Arch Crest</option>
+              <option value="layout-advocate-chamber">Advocate Chamber</option>
+              <option value="layout-split-grid">Modern Split Grid</option>
+              <option value="layout-stamp-ledger">Classic Stamp Ledger</option>
+              <option value="layout-prestige-seal">Prestige Gold Seal</option>
+              <option value="layout-modern-accent">Modern Left Accent</option>
+              <option value="layout-court-docket">High Court Docket</option>
+              <option value="layout-minimal-exec">Minimalist Executive</option>
             </select>
           </div>
 
@@ -418,8 +505,16 @@
               <option value="frame-classic-double">High Court Double</option>
               <option value="frame-quad-rounded">Quad Rounded</option>
               <option value="frame-left-pillar">Left Accent Pillar</option>
+              <option value="frame-right-pillar">Right Accent Pillar</option>
               <option value="frame-certificate-inset">Certificate Inset</option>
               <option value="frame-reverse-diagonal">Reverse Diagonal</option>
+              <option value="frame-corner-brackets">Corner Brackets</option>
+              <option value="frame-notarial-dotted">Notarial Dotted Seal</option>
+              <option value="frame-top-bottom-bars">Top &amp; Bottom Pillars</option>
+              <option value="frame-art-deco">Art Deco Stepped</option>
+              <option value="frame-bold-inset">Bold Double Inset</option>
+              <option value="frame-dashed-legal">Dashed Legal Border</option>
+              <option value="frame-soft-elevated">Soft Shadow Frame</option>
               <option value="frame-minimal-hairline">Minimal Hairline</option>
               <option value="frame-none">No Outer Frame</option>
             </select>
@@ -1279,10 +1374,18 @@
       "layout-corporate-masthead": "Corporate Registry",
       "layout-notarial-ribbon": "Notarial Certificate",
       "layout-minimalist-swiss": "Swiss Minimalist",
-      "layout-regal-emerald": "Regal Heritage"
+      "layout-regal-emerald": "Regal Heritage",
+      "layout-royal-arch": "Royal Arch Crest",
+      "layout-advocate-chamber": "Advocate Chamber",
+      "layout-split-grid": "Modern Split Grid",
+      "layout-stamp-ledger": "Classic Stamp Ledger",
+      "layout-prestige-seal": "Prestige Gold Seal",
+      "layout-modern-accent": "Modern Left Accent",
+      "layout-court-docket": "High Court Docket",
+      "layout-minimal-exec": "Minimalist Executive"
     };
 
-    const fullBleedThemes = ['layout-sidebar-navy', 'layout-banded-modern', 'layout-reference-scroll'];
+    const fullBleedThemes = ['layout-sidebar-navy', 'layout-banded-modern', 'layout-reference-scroll', 'layout-split-grid', 'layout-minimal-exec'];
 
     // =========================================================================
     // PAGE SIZES (A4, Legal, Letter, Folio / Stamp Paper, A3, Executive)
@@ -2823,14 +2926,24 @@
     }
 
     const INITIALS_LOGO_STYLES = [
-      { bg1: '#1e293b', bg2: '#0f172a', fg: '#f8fafc', ring: 'rgba(255,255,255,0.35)', shape: 'circle' },
-      { bg1: '#312e81', bg2: '#4f46e5', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded' },
-      { bg1: '#064e3b', bg2: '#059669', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'double-circle' },
-      { bg1: '#7f1d1d', bg2: '#b91c1c', fg: '#fef2f2', ring: 'rgba(255,255,255,0.4)', shape: 'shield' },
-      { bg1: '#78350f', bg2: '#d97706', fg: '#fffbeb', ring: 'rgba(255,255,255,0.45)', shape: 'double-circle' },
-      { bg1: '#0c4a6e', bg2: '#0284c7', fg: '#f0f9ff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded' },
-      { bg1: '#4c1d95', bg2: '#7c3aed', fg: '#f5f3ff', ring: 'rgba(255,255,255,0.4)', shape: 'hexagon' },
-      { bg1: 'accent', bg2: 'accent', fg: '#ffffff', ring: 'rgba(255,255,255,0.45)', shape: 'circle' }
+      { bg1: '#1e293b', bg2: '#0f172a', fg: '#f8fafc', ring: 'rgba(255,255,255,0.35)', shape: 'circle', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#312e81', bg2: '#4f46e5', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded', font: 'Inter, sans-serif' },
+      { bg1: '#064e3b', bg2: '#059669', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'double-circle', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#7f1d1d', bg2: '#b91c1c', fg: '#fef2f2', ring: 'rgba(255,255,255,0.4)', shape: 'shield', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#78350f', bg2: '#d97706', fg: '#fffbeb', ring: 'rgba(255,255,255,0.45)', shape: 'double-circle', font: 'Playfair Display, Georgia, serif' },
+      { bg1: '#0c4a6e', bg2: '#0284c7', fg: '#f0f9ff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded', font: 'Montserrat, sans-serif' },
+      { bg1: '#4c1d95', bg2: '#7c3aed', fg: '#f5f3ff', ring: 'rgba(255,255,255,0.4)', shape: 'hexagon', font: 'Cinzel, Georgia, serif' },
+      { bg1: 'accent', bg2: 'accent', fg: '#ffffff', ring: 'rgba(255,255,255,0.45)', shape: 'circle', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#18181b', bg2: '#3f3f46', fg: '#fde68a', ring: '#fbbf24', shape: 'octagon', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#134e4a', bg2: '#0d9488', fg: '#ffffff', ring: 'rgba(255,255,255,0.45)', shape: 'diamond', font: 'Montserrat, sans-serif' },
+      { bg1: '#881337', bg2: '#e11d48', fg: '#fff1f2', ring: 'rgba(255,255,255,0.4)', shape: 'arch', font: 'Playfair Display, Georgia, serif' },
+      { bg1: '#1e3a8a', bg2: '#2563eb', fg: '#ffffff', ring: '#93c5fd', shape: 'badge-double', font: 'Inter, sans-serif' },
+      { bg1: '#ffffff', bg2: '#f8fafc', fg: '#0f172a', ring: '#0f172a', shape: 'outline-seal', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#ffffff', bg2: '#fefce8', fg: '#92400e', ring: '#d97706', shape: 'outline-shield', font: 'Cinzel, Georgia, serif' },
+      { bg1: '#3b0764', bg2: '#9333ea', fg: '#faf5ff', ring: 'rgba(255,255,255,0.4)', shape: 'diagonal-cut', font: 'Montserrat, sans-serif' },
+      { bg1: '#14532d', bg2: '#16a34a', fg: '#f0fdf4', ring: '#bbf7d0', shape: 'octagon', font: 'Playfair Display, Georgia, serif' },
+      { bg1: '#431407', bg2: '#9a3412', fg: '#ffedd5', ring: '#fdba74', shape: 'arch', font: 'Cinzel, Georgia, serif' },
+      { bg1: 'accent', bg2: '#0f172a', fg: '#ffffff', ring: 'rgba(255,255,255,0.5)', shape: 'shield', font: 'Cinzel, Georgia, serif' }
     ];
 
     function getFirmInitials(name) {
@@ -2851,7 +2964,8 @@
       const c1 = st.bg1 === 'accent' ? accent : st.bg1;
       const c2 = st.bg2 === 'accent' ? accent : st.bg2;
       const gradId = `lg_${idx}_${sizePx}`;
-      const fontSize = initials.length >= 2 ? 38 : 46;
+      const fontSize = initials.length >= 2 ? (st.shape === 'diamond' ? 32 : 38) : 44;
+      const fontFam = st.font || 'Cinzel, Georgia, serif';
 
       let shapeMarkup = `<circle cx="50" cy="50" r="46" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
       if (st.shape === 'rounded') {
@@ -2862,6 +2976,20 @@
         shapeMarkup = `<path d="M50 5 L90 20 V48 C90 73 72 89 50 96 C28 89 10 73 10 48 V20 Z" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
       } else if (st.shape === 'hexagon') {
         shapeMarkup = `<polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'octagon') {
+        shapeMarkup = `<polygon points="30,5 70,5 95,30 95,70 70,95 30,95 5,70 5,30" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'diamond') {
+        shapeMarkup = `<polygon points="50,4 96,50 50,96 4,50" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'arch') {
+        shapeMarkup = `<path d="M10 92 V46 A40 40 0 0 1 90 46 V92 Z" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'badge-double') {
+        shapeMarkup = `<rect x="5" y="5" width="90" height="90" rx="14" fill="url(#${gradId})" /><rect x="11" y="11" width="78" height="78" rx="9" fill="none" stroke="${st.ring}" stroke-width="2" />`;
+      } else if (st.shape === 'diagonal-cut') {
+        shapeMarkup = `<path d="M8 8 H76 L92 24 V92 H24 L8 76 Z" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'outline-seal') {
+        shapeMarkup = `<circle cx="50" cy="50" r="45" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="4" /><circle cx="50" cy="50" r="38" fill="none" stroke="${st.ring}" stroke-width="1.5" stroke-dasharray="3 2" />`;
+      } else if (st.shape === 'outline-shield') {
+        shapeMarkup = `<path d="M50 6 L88 20 V48 C88 72 71 87 50 94 C29 87 12 72 12 48 V20 Z" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="3.5" />`;
       }
 
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${sizePx}" height="${sizePx}" style="display:block;flex-shrink:0;">
@@ -2872,7 +3000,7 @@
           </linearGradient>
         </defs>
         ${shapeMarkup}
-        <text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="${st.fg}" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="${fontSize}" letter-spacing="1">${initials}</text>
+        <text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="${st.fg}" font-family="${fontFam}" font-weight="800" font-size="${fontSize}" letter-spacing="1">${initials}</text>
       </svg>`;
     }
 
@@ -3209,7 +3337,11 @@
         }
       }
       loadSectionFormatUI(key);
-      applySectionTypographyCss();
+      if (prop === 'transform') {
+        updatePreview();
+      } else {
+        applySectionTypographyCss();
+      }
     }
 
     function toggleSectionProp(prop) {
@@ -3238,13 +3370,13 @@
       const key = sel ? sel.value : 'firmName';
       state.sectionStyles[key] = { size: '', bold: 'auto', italic: false, underline: false, transform: 'auto', align: 'auto', tracking: 'auto', font: 'inherit', color: '' };
       loadSectionFormatUI(key);
-      applySectionTypographyCss();
+      updatePreview();
     }
 
     function resetAllSectionFormats() {
       state.sectionStyles = createDefaultSectionStyles();
       loadSectionFormatUI();
-      applySectionTypographyCss();
+      updatePreview();
     }
 
     function applySectionTypographyCss() {
@@ -3253,8 +3385,9 @@
       if (!styleEl) {
         styleEl = document.createElement('style');
         styleEl.id = 'sectionTypographyStyle';
-        document.head.appendChild(styleEl);
       }
+      // Keep at the very end of <head> so Tailwind Play CDN dynamic styles never override it
+      document.head.appendChild(styleEl);
 
       let cssRules = '';
       SECTION_STYLE_KEYS.forEach(key => {
@@ -3263,13 +3396,18 @@
         if (!cfg || !selector || !isSectionCustomized(cfg)) return;
 
         const decls = [];
-        if (cfg.size) decls.push(`font-size: ${cfg.size}px !important; line-height: 1.35 !important;`);
+        if (cfg.size) decls.push(`font-size: ${cfg.size}px !important; line-height: 1.3 !important;`);
         if (cfg.bold === 'bold') decls.push(`font-weight: 800 !important;`);
         else if (cfg.bold === 'normal') decls.push(`font-weight: 400 !important;`);
         if (cfg.italic) decls.push(`font-style: italic !important;`);
         if (cfg.underline) decls.push(`text-decoration: underline !important;`);
         if (cfg.transform && cfg.transform !== 'auto') decls.push(`text-transform: ${cfg.transform} !important;`);
-        if (cfg.align && cfg.align !== 'auto') decls.push(`text-align: ${cfg.align} !important;`);
+        if (cfg.align && cfg.align !== 'auto') {
+          decls.push(`text-align: ${cfg.align} !important;`);
+          if (key === 'firmName' || key === 'docTitle') {
+            decls.push(`width: 100% !important;`);
+          }
+        }
         if (cfg.tracking && cfg.tracking !== 'auto') decls.push(`letter-spacing: ${cfg.tracking} !important;`);
         if (cfg.color) decls.push(`color: ${cfg.color} !important;`);
         if (cfg.font && cfg.font !== 'inherit') {
@@ -3286,15 +3424,33 @@
 
         if (decls.length > 0) {
           cssRules += `${selector} { ${decls.join(' ')} }\n`;
-          // Also apply font-size / weight / style / color to nested strong/span children
-          if (key === 'parties' || key === 'firmName' || key === 'docTitle') {
-            const childDecls = [];
-            if (cfg.size) childDecls.push(`font-size: inherit !important;`);
-            if (cfg.bold === 'normal') childDecls.push(`font-weight: 400 !important;`);
-            if (cfg.bold === 'bold') childDecls.push(`font-weight: 800 !important;`);
-            if (cfg.color) childDecls.push(`color: ${cfg.color} !important;`);
-            if (childDecls.length > 0) {
-              cssRules += `${selector} strong, ${selector} span:not(.preview-placeholder) { ${childDecls.join(' ')} }\n`;
+
+          // Ensure nested spans/strong/placeholders inherit size, font, case, tracking, style, weight
+          const childDecls = [];
+          if (cfg.size) childDecls.push(`font-size: inherit !important; line-height: inherit !important;`);
+          if (cfg.font && cfg.font !== 'inherit') childDecls.push(`font-family: inherit !important;`);
+          if (cfg.transform && cfg.transform !== 'auto') childDecls.push(`text-transform: inherit !important;`);
+          if (cfg.tracking && cfg.tracking !== 'auto') childDecls.push(`letter-spacing: inherit !important;`);
+          if (cfg.italic) childDecls.push(`font-style: inherit !important;`);
+          if (cfg.underline) childDecls.push(`text-decoration: inherit !important;`);
+          if (cfg.bold === 'normal') childDecls.push(`font-weight: 400 !important;`);
+          else if (cfg.bold === 'bold') childDecls.push(`font-weight: 800 !important;`);
+          if (cfg.color) childDecls.push(`color: ${cfg.color} !important;`);
+          if (childDecls.length > 0) {
+            cssRules += `${selector} * { ${childDecls.join(' ')} }\n`;
+          }
+
+          // Parent flex/container alignment support
+          if (cfg.align && cfg.align !== 'auto') {
+            const flexJustify = cfg.align === 'left' ? 'flex-start' : (cfg.align === 'right' ? 'flex-end' : 'center');
+            if (key === 'labels') {
+              cssRules += `#printArea div:has(> .sec-label) { justify-content: ${flexJustify} !important; text-align: ${cfg.align} !important; }\n`;
+            } else if (key === 'firmName') {
+              cssRules += `#printArea div:has(> h2) { text-align: ${cfg.align} !important; width: 100% !important; }\n`;
+            } else if (key === 'docTitle') {
+              cssRules += `#printArea div:has(> h1) { text-align: ${cfg.align} !important; }\n`;
+            } else if (key === 'remarks') {
+              cssRules += `#printArea div:has(> .sec-remarks) { justify-content: ${flexJustify} !important; text-align: ${cfg.align} !important; }\n`;
             }
           }
         }
@@ -3441,30 +3597,35 @@
     function updatePreview() {
       try {
         const ph = i18n[state.lang] || i18n.en;
+        const applyCase = (txt, key) => {
+          const tr = state.sectionStyles && state.sectionStyles[key] && state.sectionStyles[key].transform;
+          return (tr === 'capitalize' && txt) ? txt.toLowerCase() : txt;
+        };
 
-        const firmName = document.getElementById('firmNameInput') ? document.getElementById('firmNameInput').value.trim() : '';
+        const firmNameRaw = document.getElementById('firmNameInput') ? document.getElementById('firmNameInput').value.trim() : '';
+        const firmName = applyCase(firmNameRaw, 'firmName');
         const firmAddressRaw = document.getElementById('firmAddressInput') ? document.getElementById('firmAddressInput').value.trim() : '';
-        const firmAddress = firmAddressRaw ? `<span class="sec-firm-address block">${firmAddressRaw}</span>` : '';
+        const firmAddress = firmAddressRaw ? `<span class="sec-firm-address block">${applyCase(firmAddressRaw, 'firmAddress')}</span>` : '';
         const docTitleRaw = (document.getElementById('docTitleInput') && document.getElementById('docTitleInput').value.trim()) ? document.getElementById('docTitleInput').value.trim() : ph.docTitle;
-        const docTitle = `<span class="sec-doc-title block">${docTitleRaw}</span>`;
+        const docTitle = `<span class="sec-doc-title block">${applyCase(docTitleRaw, 'docTitle')}</span>`;
         const unitNumber = document.getElementById('unitNumberInput') ? document.getElementById('unitNumberInput').value.trim() : '';
         const deedNoLabelRaw = (document.getElementById('deedNoLabelInput') && document.getElementById('deedNoLabelInput').value.trim()) ? document.getElementById('deedNoLabelInput').value.trim() : "DOCUMENT NO.";
-        const deedNoLabel = `<span class="sec-label">${deedNoLabelRaw}</span>`;
+        const deedNoLabel = `<span class="sec-label">${applyCase(deedNoLabelRaw, 'labels')}</span>`;
         const deedNo = document.getElementById('deedNoInput') ? document.getElementById('deedNoInput').value.trim() : '';
         const deedNoBlank = `<span class="inline-block min-w-[15ch]">&nbsp;</span>`;
         const deedNoInline = deedNo ? `<strong>${deedNo}</strong>` : deedNoBlank;
         const dateLabelRaw = (document.getElementById('dateLabelInput') && document.getElementById('dateLabelInput').value.trim()) ? document.getElementById('dateLabelInput').value.trim() : "Date";
-        const dateLabel = `<span class="sec-label">${dateLabelRaw}</span>`;
+        const dateLabel = `<span class="sec-label">${applyCase(dateLabelRaw, 'labels')}</span>`;
         const rawDate = document.getElementById('dateInput') ? document.getElementById('dateInput').value : '';
         const formattedDate = formatDateString(rawDate);
         const propLabelRaw = (document.getElementById('propertyDescLabelInput') && document.getElementById('propertyDescLabelInput').value.trim()) ? document.getElementById('propertyDescLabelInput').value.trim() : "Property Description";
-        const propLabel = `<span class="sec-label">${propLabelRaw}</span>`;
+        const propLabel = `<span class="sec-label">${applyCase(propLabelRaw, 'labels')}</span>`;
         const propDescRaw = document.getElementById('propertyDescInput') ? document.getElementById('propertyDescInput').value.trim() : '';
-        const propDesc = propDescRaw ? `<span class="sec-prop block w-full">${propDescRaw}</span>` : '';
+        const propDesc = propDescRaw ? `<span class="sec-prop block w-full">${applyCase(propDescRaw, 'propertyDesc')}</span>` : '';
         const remarksRaw = document.getElementById('remarksInput') ? document.getElementById('remarksInput').value.trim() : '';
-        const remarks = remarksRaw ? `<span class="sec-remarks w-full">${remarksRaw}</span>` : '';
+        const remarks = remarksRaw ? `<span class="sec-remarks w-full">${applyCase(remarksRaw, 'remarks')}</span>` : '';
         const remarksLabelRaw = (document.getElementById('remarksLabelInput') && document.getElementById('remarksLabelInput').value.trim()) ? document.getElementById('remarksLabelInput').value.trim() : "Remarks / Note";
-        const remarksLabel = `<span class="sec-label">${remarksLabelRaw}</span>`;
+        const remarksLabel = `<span class="sec-label">${applyCase(remarksLabelRaw, 'labels')}</span>`;
 
         const isPartnership = state.docPreset === "PARTNERSHIP DEED";
         const firstPartyLabel = (document.getElementById('firstPartyLabelInput') && document.getElementById('firstPartyLabelInput').value.trim()) ? document.getElementById('firstPartyLabelInput').value.trim() : ph.firstPartyLabel;
@@ -3499,14 +3660,14 @@
 
         function renderPartiesList(items, placeholderText) {
           if (items.length === 0) return `<div class="sec-parties"><span class="preview-placeholder">${placeholderText}</span></div>`;
-          if (items.length === 1) return `<div class="sec-parties"><span>${items[0]}</span></div>`;
-          return `<div class="sec-parties">${items.map((it, idx) => `<div><span class="text-xs text-slate-400 mr-2 font-mono">${idx+1}.</span><strong>${it}</strong></div>`).join('')}</div>`;
+          if (items.length === 1) return `<div class="sec-parties"><span>${applyCase(items[0], 'parties')}</span></div>`;
+          return `<div class="sec-parties">${items.map((it, idx) => `<div><span class="text-xs text-slate-400 mr-2 font-mono">${idx+1}.</span><strong>${applyCase(it, 'parties')}</strong></div>`).join('')}</div>`;
         }
 
         const p1Html = isPartnership ? renderPartiesList(partners, ph.phPartner) : renderPartiesList(sellers, ph.phSeller);
         const p2Html = isPartnership ? renderPartiesList(signAuths, ph.phSignAuth) : renderPartiesList(purchasers, ph.phPurchaser);
-        const p1Title = `<span class="sec-label">${isPartnership ? partnersLabel : firstPartyLabel}</span>`;
-        const p2Title = `<span class="sec-label">${isPartnership ? signAuthLabel : secondPartyLabel}</span>`;
+        const p1Title = `<span class="sec-label">${applyCase(isPartnership ? partnersLabel : firstPartyLabel, 'labels')}</span>`;
+        const p2Title = `<span class="sec-label">${applyCase(isPartnership ? signAuthLabel : secondPartyLabel, 'labels')}</span>`;
 
         const target = document.getElementById('printArea');
         if (!target) return;
@@ -3632,7 +3793,7 @@
                 </div>
               </div>
 
-              <div class="my-auto px-4 space-y-5">
+              <div class="mt-8 px-4 space-y-5 flex-1">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-wider underline">${propLabel}:</span>
                   <div class="text-sm font-semibold mt-1 pb-1 border-b border-slate-400 min-h-[26px]">
@@ -3684,7 +3845,7 @@
                 <div><span class="text-[10px] uppercase tracking-widest text-white/70 block font-bold">${dateLabel}</span><span class="font-bold text-sm text-white">${formattedDate || '—'}</span></div>
               </div>
             </div>
-            <div class="flex-1 p-8 flex flex-col justify-between bg-white overflow-hidden" style="color: ${state.colorText};">
+            <div class="flex-1 p-8 flex flex-col justify-start bg-white overflow-hidden" style="color: ${state.colorText};">
               <div>
                 <div class="border-b-2 pb-3 mb-6" style="border-color: ${state.colorAccent};">
                   <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400 block mb-0.5">DOCUMENT COVER</span>
@@ -3703,10 +3864,14 @@
                     <span class="text-xs font-bold uppercase text-slate-500 block">${p2Title}</span>
                     <div class="text-sm font-bold mt-1">${p2Html}</div>
                   </div>
+                  ${remarks ? `
+                    <div class="border-l-4 pl-3.5 py-1" style="border-color: ${state.colorAccent};">
+                      <span class="text-xs font-bold uppercase text-slate-500 block">${remarksLabel}</span>
+                      <div class="text-xs font-medium mt-1">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
               </div>
-              ${remarks ? `<div class="p-3 border rounded-lg text-xs mt-4 flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-              <div></div>
             </div>
           `;
         }
@@ -3715,7 +3880,7 @@
         else if (state.layoutTheme === 'layout-two-column-dossier') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-7 h-full flex flex-col justify-between bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
                 <div>
                   <div class="flex items-center justify-between border-b-2 pb-4 mb-5" style="border-color: ${state.colorAccent};">
                     <div class="flex items-center gap-3">
@@ -3747,9 +3912,8 @@
                       <div class="text-sm font-bold space-y-1.5 min-h-[90px]">${p2Html}</div>
                     </div>
                   </div>
+                  ${remarks ? `<div class="mt-5 p-3 border rounded-sm text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -3759,13 +3923,13 @@
         else if (state.layoutTheme === 'layout-monumental-centered') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-7 h-full flex flex-col justify-between text-center bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start text-center bg-white" style="border-color: ${state.colorAccent};">
                 <div class="flex flex-col items-center">
                   ${logoHtml ? `<div class="mb-2">${logoHtml}</div>` : ''}
                   <h2 class="text-xl font-black uppercase tracking-wider font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                   <p class="text-xs text-slate-600 max-w-md mt-0.5 pb-3 border-b border-slate-300">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                 </div>
-                <div class="my-4">
+                <div class="my-5">
                   <div class="w-12 h-0.5 mx-auto mb-1.5" style="background-color: ${state.colorAccent};"></div>
                   <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
                   <div class="w-12 h-0.5 mx-auto mt-1.5" style="background-color: ${state.colorAccent};"></div>
@@ -3774,7 +3938,7 @@
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
-                <div class="w-full max-w-lg mx-auto border p-5 text-left space-y-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                <div class="w-full max-w-lg mx-auto border p-5 text-left space-y-4 mt-2" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                   <div>
                     <span class="text-[10px] font-bold uppercase text-slate-500 block">${propLabel}</span>
                     <div class="text-sm font-bold mt-0.5">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
@@ -3789,9 +3953,14 @@
                     <span class="text-[10px] font-bold uppercase text-slate-500 block">${p2Title}</span>
                     <div class="text-sm font-bold mt-0.5">${p2Html}</div>
                   </div>
+                  ${remarks ? `
+                    <hr class="border-slate-200">
+                    <div>
+                      <span class="text-[10px] font-bold uppercase text-slate-500 block">${remarksLabel}</span>
+                      <div class="text-xs font-medium mt-0.5">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                ${remarks ? `<div class="text-xs text-slate-600 max-w-md mx-auto flex items-center justify-center text-center gap-1.5 flex-wrap"><em>${remarksLabel}:</em> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -3844,7 +4013,7 @@
         else if (state.layoutTheme === 'layout-judicial-pediment') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-6 h-full flex flex-col justify-between bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-6 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
                 <div class="text-center">
                   <div class="text-[10px] uppercase tracking-[0.25em] font-bold mb-1" style="color: ${state.colorAccent};">• OFFICIAL DEED TITLE SHEET •</div>
                   <div class="border-y-2 py-2.5 flex items-center justify-between gap-3" style="border-color: ${state.colorAccent};">
@@ -3856,29 +4025,33 @@
                     ${logoHtml ? `<div class="w-12 shrink-0"></div>` : ''}
                   </div>
                 </div>
-                <div class="my-3 text-center">
+                <div class="my-5 text-center">
                   <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
                   <div class="text-xs font-bold text-slate-700 mt-1">
                     <span>${deedNoLabel}: ${deedNoInline}</span> | 
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
-                <div class="space-y-3.5 my-auto">
-                  <div class="border-2 p-3" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                <div class="space-y-4 mt-2">
+                  <div class="border-2 p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <span class="text-xs font-bold uppercase tracking-wider block border-b pb-1 mb-1.5" style="border-color: ${state.colorAccent}; color: ${state.colorAccent};">${propLabel}</span>
                     <div class="text-sm font-semibold">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
                   </div>
-                  <div class="border-2 p-3" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <div class="border-2 p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <span class="text-xs font-bold uppercase tracking-wider block border-b pb-1 mb-1.5" style="border-color: ${state.colorAccent}; color: ${state.colorAccent};">${p1Title}</span>
                     <div class="text-sm font-bold">${p1Html}</div>
                   </div>
-                  <div class="border-2 p-3" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <div class="border-2 p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <span class="text-xs font-bold uppercase tracking-wider block border-b pb-1 mb-1.5" style="border-color: ${state.colorAccent}; color: ${state.colorAccent};">${p2Title}</span>
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
+                  ${remarks ? `
+                    <div class="border-2 p-3" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase tracking-wider block border-b pb-1 mb-1" style="border-color: ${state.colorAccent}; color: ${state.colorAccent};">${remarksLabel}</span>
+                      <div class="text-xs font-medium">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                ${remarks ? `<div class="text-xs border-t pt-1.5 font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -3888,7 +4061,7 @@
         else if (state.layoutTheme === 'layout-card-mosaic') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-6 h-full flex flex-col justify-between bg-slate-50/70" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-6 h-full flex flex-col justify-start bg-slate-50/70" style="border-color: ${state.colorAccent};">
                 <div>
                   <div class="rounded-xl p-4 shadow-2xs border flex items-center justify-between gap-3 mb-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <div class="flex items-center gap-3">
@@ -3929,9 +4102,13 @@
                       <div class="text-sm font-bold space-y-1">${p2Html}</div>
                     </div>
                   </div>
+                  ${remarks ? `
+                    <div class="mt-4 rounded-xl p-3.5 shadow-2xs border text-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase block mb-1 text-slate-500">${remarksLabel}</span>
+                      <div class="font-medium">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                ${remarks ? `<div class="rounded-lg p-2.5 shadow-2xs border text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -3941,7 +4118,7 @@
         else if (state.layoutTheme === 'layout-corporate-masthead') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-7 h-full flex flex-col justify-between bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
                 <div>
                   <div class="border-b-4 pb-3 mb-5 flex justify-between items-start" style="border-color: ${state.colorAccent};">
                     <div>
@@ -3970,10 +4147,14 @@
                       <div class="col-span-4 text-xs font-bold uppercase text-slate-600">${p2Title}</div>
                       <div class="col-span-8 font-bold">${p2Html}</div>
                     </div>
+                    ${remarks ? `
+                      <div class="grid grid-cols-12 p-3 font-medium">
+                        <div class="col-span-4 text-xs font-bold uppercase text-slate-600 flex items-center">${remarksLabel}</div>
+                        <div class="col-span-8 text-xs font-medium flex items-center">${remarks}</div>
+                      </div>
+                    ` : ''}
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -3983,7 +4164,7 @@
         else if (state.layoutTheme === 'layout-notarial-ribbon') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-6 h-full flex flex-col justify-between bg-white relative" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-6 h-full flex flex-col justify-start bg-white relative" style="border-color: ${state.colorAccent};">
                 <div class="text-center">
                   ${logoHtml ? `<div class="mx-auto mb-1 flex items-center justify-center">${logoHtml}</div>` : ''}
                   <h2 class="text-lg font-bold uppercase tracking-wider font-serif-title" style="color: ${state.colorAccent};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
@@ -3997,7 +4178,7 @@
                     <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
                   </div>
                 </div>
-                <div class="space-y-3.5 my-auto px-2">
+                <div class="space-y-4 mt-6 px-2">
                   <div class="border p-3 rounded-lg" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <span class="text-[10px] font-bold uppercase block mb-0.5" style="color: ${state.colorAccent};">${propLabel}</span>
                     <div class="text-sm font-semibold">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
@@ -4006,13 +4187,17 @@
                     <span class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">${p1Title}</span>
                     <div class="text-sm font-bold">${p1Html}</div>
                   </div>
-                  <div class="p-3">
+                  <div class="p-3 ${remarks ? 'border-b' : ''}" style="border-color: ${state.colorAccent};">
                     <span class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">${p2Title}</span>
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
+                  ${remarks ? `
+                    <div class="p-3">
+                      <span class="text-[10px] font-bold uppercase text-slate-500 block mb-0.5">${remarksLabel}</span>
+                      <div class="text-xs font-medium">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                ${remarks ? `<div class="p-2 rounded text-xs font-medium mx-2 border flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
@@ -4022,7 +4207,7 @@
         else if (state.layoutTheme === 'layout-minimalist-swiss') {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-8 h-full flex flex-col justify-between bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-8 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
                 <div>
                   <div class="flex justify-between items-start border-b-2 pb-5 mb-6" style="border-color: ${state.colorAccent};">
                     <div>
@@ -4056,20 +4241,378 @@
                       <div class="col-span-4 text-xs font-mono uppercase text-slate-400">${p2Title}</div>
                       <div class="col-span-8 text-sm font-bold">${p2Html}</div>
                     </div>
+                    ${remarks ? `
+                      <div class="grid grid-cols-12 pt-1 border-b pb-3" style="border-color: ${state.colorAccent};">
+                        <div class="col-span-4 text-xs font-mono uppercase text-slate-400 flex items-center">${remarksLabel}</div>
+                        <div class="col-span-8 text-xs font-mono font-medium flex items-center">${remarks}</div>
+                      </div>
+                    ` : ''}
                   </div>
                 </div>
-                ${remarks ? `<div class="p-2.5 border text-xs font-mono flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+              </div>
+            </div>
+          `;
+        }
+
+        // 12. ROYAL ARCH CREST
+        else if (state.layoutTheme === 'layout-royal-arch') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
+                <div class="text-center">
+                  ${logoHtml ? `<div class="mb-2.5 flex justify-center">${logoHtml}</div>` : ''}
+                  <h2 class="text-2xl font-black uppercase tracking-wider font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                  <p class="text-xs text-slate-600 max-w-md mx-auto mt-1">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                  <div class="mt-4 flex items-center justify-center gap-3">
+                    <div class="h-px flex-1" style="background-color: ${state.colorAccent};"></div>
+                    <span class="text-[10px] font-bold uppercase tracking-[0.25em] px-3 py-0.5 rounded-full border" style="border-color: ${state.colorAccent}; color: ${state.colorAccent};">TITLE COVER</span>
+                    <div class="h-px flex-1" style="background-color: ${state.colorAccent};"></div>
+                  </div>
+                  <div class="my-4">
+                    <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest inline-block px-6 py-1.5 rounded-t-2xl border-t-2 border-x-2" style="border-color: ${state.colorAccent}; color: ${state.colorAccent}; background-color: ${state.colorBg};">${docTitle}</h1>
+                    <div class="border-y py-1.5 text-xs font-semibold flex justify-center gap-6" style="border-color: ${state.colorAccent};">
+                      <span>${deedNoLabel}: ${deedNoInline}</span>
+                      <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="space-y-4 mt-4">
+                  <div class="border-2 rounded-xl p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                    <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-3.5">
+                    <div class="border rounded-xl p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-[11px] font-bold uppercase tracking-wider block mb-1 text-slate-500">${p1Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p1Html}</div>
+                    </div>
+                    <div class="border rounded-xl p-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-[11px] font-bold uppercase tracking-wider block mb-1 text-slate-500">${p2Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p2Html}</div>
+                    </div>
+                  </div>
+                  ${remarks ? `<div class="p-3 border rounded-xl text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 13. ADVOCATE CHAMBER
+        else if (state.layoutTheme === 'layout-advocate-chamber') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
+                <div>
+                  <div class="flex items-start justify-between gap-4 border-b-2 pb-4 mb-5" style="border-color: ${state.colorAccent};">
+                    <div class="flex items-center gap-3.5 border-l-4 pl-3.5" style="border-color: ${state.colorAccent};">
+                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
+                      <div>
+                        <h2 class="text-xl font-extrabold uppercase tracking-tight" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                        <p class="text-xs text-slate-600 mt-0.5 max-w-sm">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                      </div>
+                    </div>
+                    <div class="border-2 rounded-lg px-3 py-2 text-xs space-y-1 shrink-0 text-right" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <div><span class="text-[10px] uppercase text-slate-500 block font-bold">${deedNoLabel}</span>${deedNoInline}</div>
+                      <div class="border-t pt-1" style="border-color: ${state.colorAccent};"><span class="text-[10px] uppercase text-slate-500 block font-bold">${dateLabel}</span><strong>${formattedDate || '—'}</strong></div>
+                    </div>
+                  </div>
+                  <div class="py-2.5 px-4 mb-6 text-white text-center rounded-md shadow-2xs" style="background-color: ${state.colorAccent};">
+                    <h1 class="text-2xl font-black uppercase font-cinzel tracking-widest">${docTitle}</h1>
+                  </div>
+                  <div class="border-2 rounded-lg overflow-hidden divide-y" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <div class="p-4" style="border-color: ${state.colorAccent};">
+                      <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                      <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                    </div>
+                    <div class="grid grid-cols-2 divide-x" style="border-color: ${state.colorAccent};">
+                      <div class="p-4" style="border-color: ${state.colorAccent};">
+                        <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p1Title}</span>
+                        <div class="text-sm font-bold space-y-1 min-h-[70px]">${p1Html}</div>
+                      </div>
+                      <div class="p-4" style="border-color: ${state.colorAccent};">
+                        <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p2Title}</span>
+                        <div class="text-sm font-bold space-y-1 min-h-[70px]">${p2Html}</div>
+                      </div>
+                    </div>
+                    ${remarks ? `
+                      <div class="p-3.5 text-xs flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};">
+                        <strong>${remarksLabel}:</strong> <span>${remarks}</span>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 14. MODERN SPLIT GRID
+        else if (state.layoutTheme === 'layout-split-grid') {
+          target.className = `a4-sheet p-0 flex flex-col justify-between bg-white`;
+          target.innerHTML = `
+            <div>
+              <div class="grid grid-cols-12 min-h-[155px]" style="border-bottom: 4px solid ${state.colorAccent};">
+                <div class="col-span-7 p-7 flex items-center gap-4 text-white" style="background-color: ${state.colorAccent};">
+                  ${logoHtml ? `<div class="bg-white/10 rounded-xl p-1.5 border border-white/20 shrink-0">${logoHtml}</div>` : ''}
+                  <div>
+                    <h2 class="text-xl font-black uppercase tracking-tight text-white">${firmName || `<span class="text-slate-300 font-normal italic text-xs">${ph.phFirmName}</span>`}</h2>
+                    <p class="text-xs text-white/80 mt-1 leading-relaxed">${firmAddress || `<span class="text-white/60 italic">${ph.phFirmAddress}</span>`}</p>
+                  </div>
+                </div>
+                <div class="col-span-5 p-6 flex flex-col justify-center items-end text-right bg-slate-50">
+                  <span class="text-[9px] font-bold uppercase tracking-[0.2em] text-slate-400 mb-1">OFFICIAL COVER</span>
+                  <h1 class="text-xl font-black uppercase font-cinzel tracking-wide" style="color: ${state.colorAccent};">${docTitle}</h1>
+                  <div class="mt-2.5 text-xs space-y-0.5 font-semibold text-slate-700">
+                    <div>${deedNoLabel}: ${deedNoInline}</div>
+                    <div>${dateLabel}: <strong>${formattedDate || '—'}</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-8 space-y-5">
+                <div class="border-l-4 rounded-r-xl p-4 shadow-2xs border" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                  <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                </div>
+                <div class="grid grid-cols-2 gap-5">
+                  <div class="border rounded-xl p-4 shadow-2xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p1Title}</span>
+                    <div class="text-sm font-bold space-y-1">${p1Html}</div>
+                  </div>
+                  <div class="border rounded-xl p-4 shadow-2xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p2Title}</span>
+                    <div class="text-sm font-bold space-y-1">${p2Html}</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="px-8 pb-6">
+              ${remarks ? `<div class="p-2.5 border rounded-lg text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+            </div>
+          `;
+        }
+
+        // 15. CLASSIC STAMP LEDGER
+        else if (state.layoutTheme === 'layout-stamp-ledger') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-6 sm:p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
+                <div>
+                  <div class="text-center border-b-2 pb-4 mb-4" style="border-color: ${state.colorAccent};">
+                    ${logoHtml ? `<div class="mb-2 flex justify-center">${logoHtml}</div>` : ''}
+                    <h2 class="text-xl font-black uppercase tracking-wide font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                    <p class="text-xs text-slate-600 mt-0.5 max-w-md mx-auto">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                  </div>
+                  <div class="text-center mb-5">
+                    <div class="inline-block border-y-2 py-1.5 px-8" style="border-color: ${state.colorAccent};">
+                      <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-widest" style="color: ${state.colorAccent};">${docTitle}</h1>
+                    </div>
+                  </div>
+                  <div class="border-2 divide-y text-sm" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <div class="grid grid-cols-12 bg-slate-50/70" style="border-color: ${state.colorAccent};">
+                      <div class="col-span-6 p-3 border-r text-xs font-bold" style="border-color: ${state.colorAccent};">${deedNoLabel}: ${deedNoInline}</div>
+                      <div class="col-span-6 p-3 text-xs font-bold text-right">${dateLabel}: <strong>${formattedDate || '—'}</strong></div>
+                    </div>
+                    <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                      <div class="col-span-4 p-3.5 bg-slate-100/80 border-r text-xs font-bold uppercase flex items-center" style="border-color: ${state.colorAccent};">${propLabel}</div>
+                      <div class="col-span-8 p-3.5 text-xs sm:text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                    </div>
+                    <div class="grid grid-cols-12 bg-slate-50/40" style="border-color: ${state.colorAccent};">
+                      <div class="col-span-4 p-3.5 bg-slate-100/80 border-r text-xs font-bold uppercase flex items-center" style="border-color: ${state.colorAccent};">${p1Title}</div>
+                      <div class="col-span-8 p-3.5 text-sm font-bold space-y-1">${p1Html}</div>
+                    </div>
+                    <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                      <div class="col-span-4 p-3.5 bg-slate-100/80 border-r text-xs font-bold uppercase flex items-center" style="border-color: ${state.colorAccent};">${p2Title}</div>
+                      <div class="col-span-8 p-3.5 text-sm font-bold space-y-1">${p2Html}</div>
+                    </div>
+                    ${remarks ? `
+                      <div class="grid grid-cols-12 bg-slate-50/60" style="border-color: ${state.colorAccent};">
+                        <div class="col-span-4 p-3 bg-slate-100/80 border-r text-xs font-bold uppercase flex items-center" style="border-color: ${state.colorAccent};">${remarksLabel}</div>
+                        <div class="col-span-8 p-3 text-xs font-medium flex items-center">${remarks}</div>
+                      </div>
+                    ` : ''}
+                  </div>
+                </div>
                 <div></div>
               </div>
             </div>
           `;
         }
 
-        // 12. REGAL HERITAGE
+        // 16. PRESTIGE GOLD SEAL
+        else if (state.layoutTheme === 'layout-prestige-seal') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
+                <div class="text-center">
+                  ${logoHtml ? `<div class="mb-2.5 flex justify-center">${logoHtml}</div>` : ''}
+                  <h2 class="text-xl font-black uppercase tracking-widest font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                  <p class="text-xs text-slate-600 mt-1 max-w-md mx-auto">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                  <div class="w-px h-5 mx-auto my-3" style="background-color: ${state.colorAccent};"></div>
+                  <h1 class="text-2xl font-extrabold uppercase font-cinzel tracking-[0.2em]" style="color: ${state.colorAccent};">${docTitle}</h1>
+                  <div class="mt-3 py-1.5 px-5 border-y inline-flex gap-6 text-xs font-semibold" style="border-color: ${state.colorAccent};">
+                    <span>${deedNoLabel}: ${deedNoInline}</span>
+                    <span>${dateLabel}: <strong>${formattedDate || '—'}</strong></span>
+                  </div>
+                </div>
+                <div class="space-y-4 mt-6">
+                  <div class="border p-4 rounded-xl" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                    <span class="text-[11px] font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                    <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                  </div>
+                  <div class="grid grid-cols-2 gap-4">
+                    <div class="border p-4 rounded-xl" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-[11px] font-bold uppercase tracking-wider block mb-1 text-slate-500">${p1Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p1Html}</div>
+                    </div>
+                    <div class="border p-4 rounded-xl" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-[11px] font-bold uppercase tracking-wider block mb-1 text-slate-500">${p2Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p2Html}</div>
+                    </div>
+                  </div>
+                  ${remarks ? `<div class="border p-3 rounded-xl text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 17. MODERN LEFT ACCENT
+        else if (state.layoutTheme === 'layout-modern-accent') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner h-full flex bg-white overflow-hidden" style="border-color: ${state.colorAccent};">
+                <div class="w-3 shrink-0" style="background-color: ${state.colorAccent};"></div>
+                <div class="flex-1 p-7 flex flex-col justify-start">
+                  <div class="flex items-start justify-between gap-4 border-b pb-4 mb-5" style="border-color: ${state.colorAccent};">
+                    <div class="flex items-center gap-3.5">
+                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
+                      <div>
+                        <h2 class="text-xl font-black uppercase tracking-tight" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                        <p class="text-xs text-slate-600 mt-0.5 max-w-sm">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                      </div>
+                    </div>
+                    <div class="text-right text-xs space-y-1 shrink-0">
+                      <div class="px-2.5 py-1 rounded border font-semibold" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">${deedNoLabel}: ${deedNoInline}</div>
+                      <div class="px-2.5 py-1 rounded border font-semibold" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">${dateLabel}: <strong>${formattedDate || '—'}</strong></div>
+                    </div>
+                  </div>
+                  <div class="mb-5">
+                    <h1 class="text-2xl font-black uppercase font-cinzel tracking-wider" style="color: ${state.colorAccent};">${docTitle}</h1>
+                  </div>
+                  <div class="space-y-4">
+                    <div class="border-l-4 pl-3.5 py-2 border rounded-r-lg pr-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                      <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                    </div>
+                    <div class="border-l-4 pl-3.5 py-2 border rounded-r-lg pr-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-slate-500">${p1Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p1Html}</div>
+                    </div>
+                    <div class="border-l-4 pl-3.5 py-2 border rounded-r-lg pr-3.5" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase tracking-wider block mb-1 text-slate-500">${p2Title}</span>
+                      <div class="text-sm font-bold space-y-1">${p2Html}</div>
+                    </div>
+                    ${remarks ? `<div class="border-l-4 pl-3.5 py-2 border rounded-r-lg pr-3.5 text-xs font-medium" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 18. HIGH COURT DOCKET
+        else if (state.layoutTheme === 'layout-court-docket') {
+          target.innerHTML = `
+            <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
+                <div class="text-center border-b-4 border-double pb-4 mb-5" style="border-color: ${state.colorAccent};">
+                  ${logoHtml ? `<div class="mb-2 flex justify-center">${logoHtml}</div>` : ''}
+                  <h2 class="text-xl font-black uppercase tracking-wider font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                  <p class="text-xs text-slate-600 mt-0.5 max-w-md mx-auto">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                </div>
+                <div class="text-center mb-5">
+                  <span class="text-[10px] font-bold uppercase tracking-[0.25em] text-slate-500 block mb-1">DOCKET &amp; TITLE SHEET</span>
+                  <h1 class="text-2xl font-black uppercase font-cinzel tracking-widest underline underline-offset-8" style="color: ${state.colorAccent};">${docTitle}</h1>
+                </div>
+                <div class="border-2 divide-y text-sm" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                    <div class="col-span-4 p-3 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-center" style="border-color: ${state.colorAccent};">${deedNoLabel}</div>
+                    <div class="col-span-8 p-3 font-bold">${deedNoInline}</div>
+                  </div>
+                  <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                    <div class="col-span-4 p-3 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-center" style="border-color: ${state.colorAccent};">${dateLabel}</div>
+                    <div class="col-span-8 p-3 font-semibold">${formattedDate || '—'}</div>
+                  </div>
+                  <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                    <div class="col-span-4 p-3.5 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-start" style="border-color: ${state.colorAccent};">${propLabel}</div>
+                    <div class="col-span-8 p-3.5 font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+                  </div>
+                  <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                    <div class="col-span-4 p-3.5 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-start" style="border-color: ${state.colorAccent};">${p1Title}</div>
+                    <div class="col-span-8 p-3.5 font-bold space-y-1">${p1Html}</div>
+                  </div>
+                  <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                    <div class="col-span-4 p-3.5 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-start" style="border-color: ${state.colorAccent};">${p2Title}</div>
+                    <div class="col-span-8 p-3.5 font-bold space-y-1">${p2Html}</div>
+                  </div>
+                  ${remarks ? `
+                    <div class="grid grid-cols-12" style="border-color: ${state.colorAccent};">
+                      <div class="col-span-4 p-3 border-r font-bold text-xs uppercase bg-slate-100/70 flex items-center" style="border-color: ${state.colorAccent};">${remarksLabel}</div>
+                      <div class="col-span-8 p-3 text-xs font-medium flex items-center">${remarks}</div>
+                    </div>
+                  ` : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // 19. MINIMALIST EXECUTIVE
+        else if (state.layoutTheme === 'layout-minimal-exec') {
+          target.className = `a4-sheet p-0 flex flex-col justify-start bg-white`;
+          target.innerHTML = `
+            <div class="px-8 py-7 text-white flex items-center justify-between gap-4" style="background-color: ${state.colorAccent};">
+              <div class="flex items-center gap-4">
+                ${logoHtml ? `<div class="bg-white/15 rounded-xl p-1.5 border border-white/20 shrink-0">${logoHtml}</div>` : ''}
+                <div>
+                  <h2 class="text-xl font-black uppercase tracking-wide text-white">${firmName || `<span class="text-slate-300 font-normal italic text-xs">${ph.phFirmName}</span>`}</h2>
+                  <p class="text-xs text-white/80 mt-0.5 max-w-md">${firmAddress || `<span class="text-white/60 italic">${ph.phFirmAddress}</span>`}</p>
+                </div>
+              </div>
+              <div class="text-right shrink-0 text-xs text-white/90 space-y-0.5">
+                <div>${deedNoLabel}: <span class="font-bold">${deedNo || '&nbsp;'}</span></div>
+                <div>${dateLabel}: <strong>${formattedDate || '—'}</strong></div>
+              </div>
+            </div>
+            <div class="p-8 space-y-5">
+              <div class="border-b-2 pb-2" style="border-color: ${state.colorAccent};">
+                <h1 class="text-2xl font-black uppercase font-cinzel tracking-wider" style="color: ${state.colorAccent};">${docTitle}</h1>
+              </div>
+              <div class="border rounded-xl p-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                <span class="text-xs font-bold uppercase tracking-wider block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
+                <div class="text-sm font-semibold leading-relaxed">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
+              </div>
+              <div class="grid grid-cols-2 gap-5">
+                <div class="border rounded-xl p-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p1Title}</span>
+                  <div class="text-sm font-bold space-y-1">${p1Html}</div>
+                </div>
+                <div class="border rounded-xl p-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <span class="text-xs font-bold uppercase tracking-wider block mb-1.5 text-slate-500">${p2Title}</span>
+                  <div class="text-sm font-bold space-y-1">${p2Html}</div>
+                </div>
+              </div>
+              ${remarks ? `<div class="border rounded-xl p-3.5 text-xs font-medium flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
+            </div>
+          `;
+        }
+
+        // 20. REGAL HERITAGE
         else {
           target.innerHTML = `
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
-              <div class="frame-inner p-6 h-full flex flex-col justify-between rounded-xl bg-white" style="border-color: ${state.colorAccent};">
+              <div class="frame-inner p-6 h-full flex flex-col justify-start rounded-xl bg-white" style="border-color: ${state.colorAccent};">
                 <div class="text-center">
                   ${logoHtml ? `<div class="mb-2 flex justify-center">${logoHtml}</div>` : ''}
                   <h2 class="text-xl font-black uppercase tracking-wide font-serif-title" style="color: ${state.colorAccent};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
@@ -4082,7 +4625,7 @@
                     </div>
                   </div>
                 </div>
-                <div class="space-y-3.5 my-auto">
+                <div class="space-y-4 mt-4">
                   <div class="border p-3.5 rounded-lg" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <span class="text-xs font-bold uppercase block mb-1" style="color: ${state.colorAccent};">${propLabel}</span>
                     <div class="text-sm font-semibold">${propDesc || `<span class="preview-placeholder">${ph.phPropertyDesc}</span>`}</div>
@@ -4095,15 +4638,20 @@
                     <span class="text-xs font-bold uppercase block mb-1 text-slate-500">${p2Title}</span>
                     <div class="text-sm font-bold">${p2Html}</div>
                   </div>
+                  ${remarks ? `
+                    <div class="border p-3.5 rounded-lg text-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                      <span class="text-xs font-bold uppercase block mb-1 text-slate-500">${remarksLabel}</span>
+                      <div class="font-medium">${remarks}</div>
+                    </div>
+                  ` : ''}
                 </div>
-                ${remarks ? `<div class="p-2 text-xs rounded font-medium border flex items-center justify-center text-center gap-1.5 flex-wrap" style="border-color: ${state.colorAccent};"><strong>${remarksLabel}:</strong> <span>${remarks}</span></div>` : ''}
-                <div></div>
               </div>
             </div>
           `;
         }
 
         lucide.createIcons();
+        applySectionTypographyCss();
         updatePreviewScale();
       } catch (err) {
         console.error("Preview render error:", err);
