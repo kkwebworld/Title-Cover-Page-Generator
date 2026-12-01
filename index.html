@@ -567,6 +567,114 @@
             </div>
           </div>
 
+          <!-- Per-Section Font & Text Formatting -->
+          <div class="pt-2 border-t border-indigo-100">
+            <button type="button" onclick="toggleSectionTypographyPanel()" class="w-full flex items-center justify-between text-left py-1 group cursor-pointer">
+              <span class="text-xs font-bold uppercase tracking-wider text-indigo-950 flex items-center gap-1.5">
+                <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-indigo-600"></i>
+                <span>Section Text &amp; Font Formatting</span>
+              </span>
+              <span class="flex items-center gap-1.5">
+                <span id="secCustomCountBadge" class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-slate-500">Auto</span>
+                <i id="secTypographyChevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-indigo-600 transition-transform"></i>
+              </span>
+            </button>
+
+            <div id="sectionTypographyPanel" class="hidden mt-2.5 p-3 bg-white rounded-xl border border-indigo-200/80 space-y-2.5 shadow-2xs">
+              <div class="flex items-center justify-between gap-2">
+                <select id="secFormatTarget" class="flex-1 px-2.5 py-1.5 text-xs font-bold rounded-lg border border-indigo-200 bg-indigo-50/50 text-indigo-950 focus:outline-none focus:ring-2 focus:ring-indigo-500" onchange="loadSectionFormatUI(this.value)">
+                  <option value="firmName">1. Firm Name</option>
+                  <option value="firmAddress">2. Office Address</option>
+                  <option value="docTitle">3. Document Title (e.g. SALE DEED)</option>
+                  <option value="labels">4. Field Labels / Headings</option>
+                  <option value="propertyDesc">5. Property Description</option>
+                  <option value="parties">6. Parties Involved Names</option>
+                  <option value="remarks">7. Remarks / Note</option>
+                </select>
+                <button type="button" onclick="resetSectionFormat()" class="px-2 py-1.5 text-[10.5px] font-semibold text-slate-600 hover:text-red-600 bg-slate-100 hover:bg-red-50 rounded-lg border border-slate-200 transition" title="Reset this section to theme default">Reset</button>
+                <button type="button" onclick="resetAllSectionFormats()" class="px-2 py-1.5 text-[10.5px] font-semibold text-slate-500 hover:text-red-600 bg-white hover:bg-red-50 rounded-lg border border-slate-200 transition" title="Reset all sections to theme default">All</button>
+              </div>
+
+              <!-- Font Size -->
+              <div>
+                <div class="flex items-center justify-between text-[11px] mb-1">
+                  <span class="font-semibold text-slate-600">Font Size</span>
+                  <div class="flex items-center gap-1.5">
+                    <span id="secSizeVal" class="font-mono font-bold text-indigo-700 bg-indigo-50 px-1.5 py-0.5 rounded border border-indigo-200 text-[10px]">Auto</span>
+                    <button type="button" onclick="updateSectionProp('size', '')" class="text-[10px] text-slate-500 hover:text-indigo-600 underline">Auto</button>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <span class="text-[10px] text-slate-400 font-mono">9px</span>
+                  <input type="range" id="secSizeRange" min="9" max="44" step="1" value="16" class="w-full accent-indigo-600 h-1.5 bg-slate-200 rounded-lg cursor-pointer" oninput="updateSectionProp('size', this.value)">
+                  <span class="text-[10px] text-slate-400 font-mono">44px</span>
+                </div>
+              </div>
+
+              <!-- Weight, Style, Decoration & Alignment -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <span class="block text-[10.5px] font-semibold text-slate-600 mb-1">Style &amp; Weight</span>
+                  <div class="flex items-center gap-1">
+                    <button type="button" id="secBoldBtn" onclick="cycleSectionBold()" class="flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 transition" title="Toggle Weight: Auto / Bold / Normal">B</button>
+                    <button type="button" id="secItalicBtn" onclick="toggleSectionProp('italic')" class="flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 italic font-serif hover:bg-slate-50 transition" title="Italic">I</button>
+                    <button type="button" id="secUnderlineBtn" onclick="toggleSectionProp('underline')" class="flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 underline hover:bg-slate-50 transition" title="Underline">U</button>
+                  </div>
+                </div>
+                <div>
+                  <span class="block text-[10.5px] font-semibold text-slate-600 mb-1">Alignment</span>
+                  <div class="grid grid-cols-4 gap-0.5 text-[10px]">
+                    <button type="button" id="secAlign_auto" onclick="updateSectionProp('align', 'auto')" class="py-1 rounded border border-indigo-400 bg-indigo-50 text-indigo-700 font-semibold">Auto</button>
+                    <button type="button" id="secAlign_left" onclick="updateSectionProp('align', 'left')" class="py-1 rounded border border-slate-200 bg-white text-slate-700">L</button>
+                    <button type="button" id="secAlign_center" onclick="updateSectionProp('align', 'center')" class="py-1 rounded border border-slate-200 bg-white text-slate-700">C</button>
+                    <button type="button" id="secAlign_right" onclick="updateSectionProp('align', 'right')" class="py-1 rounded border border-slate-200 bg-white text-slate-700">R</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Text Case & Letter Spacing -->
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="secTransformSelect" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Text Case</label>
+                  <select id="secTransformSelect" class="w-full px-2 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 font-medium" onchange="updateSectionProp('transform', this.value)">
+                    <option value="auto">Theme Default</option>
+                    <option value="uppercase">UPPERCASE</option>
+                    <option value="capitalize">Title Case</option>
+                    <option value="lowercase">lowercase</option>
+                    <option value="none">As Typed (Normal)</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="secTrackingSelect" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Letter Spacing</label>
+                  <select id="secTrackingSelect" class="w-full px-2 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 font-medium" onchange="updateSectionProp('tracking', this.value)">
+                    <option value="auto">Theme Default</option>
+                    <option value="-0.025em">Tight</option>
+                    <option value="0em">Normal</option>
+                    <option value="0.05em">Wide</option>
+                    <option value="0.12em">Extra Wide</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Font Family Override & Color Override -->
+              <div class="grid grid-cols-12 gap-2 items-end">
+                <div class="col-span-8">
+                  <label for="secFontSelect" class="block text-[10.5px] font-semibold text-slate-600 mb-1">Section Font</label>
+                  <select id="secFontSelect" class="w-full px-2 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 font-medium" onchange="updateSectionProp('font', this.value)">
+                    <option value="inherit">Document Font (Default)</option>
+                  </select>
+                </div>
+                <div class="col-span-4">
+                  <div class="flex items-center justify-between mb-1">
+                    <label for="secColorInput" class="text-[10.5px] font-semibold text-slate-600">Color</label>
+                    <button type="button" onclick="updateSectionProp('color', '')" class="text-[9.5px] text-slate-500 hover:text-indigo-600 underline">Auto</button>
+                  </div>
+                  <input type="color" id="secColorInput" value="#0f172a" class="w-full h-7 rounded border border-slate-200 cursor-pointer" oninput="updateSectionProp('color', this.value)">
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
 
         <!-- Language Selector Bar with Auto-Translate Switches -->
@@ -679,6 +787,7 @@
             <div class="flex items-center gap-3">
               <div id="logoThumbnailWrapper" class="w-14 h-14 rounded-lg border border-slate-200 bg-slate-50 flex items-center justify-center overflow-hidden shrink-0">
                 <img id="logoThumb" src="" alt="Firm Logo" class="w-full h-full object-contain hidden" />
+                <div id="logoThumbInitials" class="w-full h-full flex items-center justify-center hidden"></div>
                 <i id="logoPlaceholderIcon" data-lucide="image" class="w-6 h-6 text-slate-400"></i>
               </div>
               <div class="flex-1 space-y-1">
@@ -689,6 +798,25 @@
                     <i data-lucide="sliders" class="w-3 h-3"></i> Adjust Logo
                   </button>
                 </div>
+              </div>
+            </div>
+
+            <!-- Options When No Logo Is Uploaded -->
+            <div id="noLogoOptionsWrapper" class="mt-2.5 p-2.5 bg-slate-50 rounded-xl border border-slate-200/90 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-semibold text-slate-600">When no logo uploaded:</span>
+                <button type="button" id="randomizeInitialsBtn" onclick="randomizeInitialsLogo()" class="hidden text-[11px] text-indigo-600 hover:text-indigo-800 font-semibold hover:underline inline-flex items-center gap-1" title="Generate a new random color & style">
+                  <i data-lucide="shuffle" class="w-3 h-3"></i> Randomize Style
+                </button>
+              </div>
+              <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <button type="button" id="noLogoBtn_placeholder" onclick="setNoLogoMode('placeholder')" class="py-1.5 px-2 text-center rounded-lg border font-semibold transition bg-indigo-50 border-indigo-400 text-indigo-700 shadow-2xs" title="Show default LOGO badge">Default</button>
+                <button type="button" id="noLogoBtn_initials" onclick="setNoLogoMode('initials')" class="py-1.5 px-2 text-center rounded-lg border font-medium transition bg-white border-slate-200 text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center gap-1" title="Generate monogram logo from Firm Name initials">
+                  <i data-lucide="sparkles" class="w-3 h-3"></i> Initials
+                </button>
+                <button type="button" id="noLogoBtn_hide" onclick="setNoLogoMode('hide')" class="py-1.5 px-2 text-center rounded-lg border font-medium transition bg-white border-slate-200 text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center gap-1" title="Hide logo completely from cover page">
+                  <i data-lucide="eye-off" class="w-3 h-3"></i> Hide
+                </button>
               </div>
             </div>
 
@@ -2002,8 +2130,31 @@
       remarks: "",
       logoDataUrl: null,
       logoSize: 70,
-      logoShape: "original"
+      logoShape: "original",
+      noLogoMode: "placeholder",
+      logoInitialsStyle: 0,
+      sectionStyles: null
     };
+
+    const SECTION_STYLE_KEYS = ['firmName', 'firmAddress', 'docTitle', 'labels', 'propertyDesc', 'parties', 'remarks'];
+    const SECTION_SELECTOR_MAP = {
+      firmName: '#printArea h2, #printArea .sec-firm-name',
+      firmAddress: '#printArea .sec-firm-address',
+      docTitle: '#printArea h1, #printArea .sec-doc-title',
+      labels: '#printArea .sec-label',
+      propertyDesc: '#printArea .sec-prop',
+      parties: '#printArea .sec-parties',
+      remarks: '#printArea .sec-remarks'
+    };
+
+    function createDefaultSectionStyles() {
+      const obj = {};
+      SECTION_STYLE_KEYS.forEach(k => {
+        obj[k] = { size: '', bold: 'auto', italic: false, underline: false, transform: 'auto', align: 'auto', tracking: 'auto', font: 'inherit', color: '' };
+      });
+      return obj;
+    }
+    state.sectionStyles = createDefaultSectionStyles();
 
     function handleLayoutChange(themeName) {
       state.layoutTheme = themeName;
@@ -2671,6 +2822,136 @@
       updatePreview();
     }
 
+    const INITIALS_LOGO_STYLES = [
+      { bg1: '#1e293b', bg2: '#0f172a', fg: '#f8fafc', ring: 'rgba(255,255,255,0.35)', shape: 'circle' },
+      { bg1: '#312e81', bg2: '#4f46e5', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded' },
+      { bg1: '#064e3b', bg2: '#059669', fg: '#ffffff', ring: 'rgba(255,255,255,0.4)', shape: 'double-circle' },
+      { bg1: '#7f1d1d', bg2: '#b91c1c', fg: '#fef2f2', ring: 'rgba(255,255,255,0.4)', shape: 'shield' },
+      { bg1: '#78350f', bg2: '#d97706', fg: '#fffbeb', ring: 'rgba(255,255,255,0.45)', shape: 'double-circle' },
+      { bg1: '#0c4a6e', bg2: '#0284c7', fg: '#f0f9ff', ring: 'rgba(255,255,255,0.4)', shape: 'rounded' },
+      { bg1: '#4c1d95', bg2: '#7c3aed', fg: '#f5f3ff', ring: 'rgba(255,255,255,0.4)', shape: 'hexagon' },
+      { bg1: 'accent', bg2: 'accent', fg: '#ffffff', ring: 'rgba(255,255,255,0.45)', shape: 'circle' }
+    ];
+
+    function getFirmInitials(name) {
+      const cleaned = (name || '').trim().replace(/[^\p{L}\p{N}\s]/gu, ' ').trim();
+      if (!cleaned) return 'FM';
+      const words = cleaned.split(/\s+/).filter(Boolean);
+      if (words.length >= 2) {
+        return (Array.from(words[0])[0] + Array.from(words[1])[0]).toUpperCase();
+      }
+      const chars = Array.from(words[0]);
+      return (chars[0] + (chars[1] || '')).toUpperCase();
+    }
+
+    function buildInitialsLogoSvg(initials, styleIdx, sizePx) {
+      const idx = ((parseInt(styleIdx, 10) || 0) % INITIALS_LOGO_STYLES.length + INITIALS_LOGO_STYLES.length) % INITIALS_LOGO_STYLES.length;
+      const st = INITIALS_LOGO_STYLES[idx];
+      const accent = state.colorAccent || '#0f172a';
+      const c1 = st.bg1 === 'accent' ? accent : st.bg1;
+      const c2 = st.bg2 === 'accent' ? accent : st.bg2;
+      const gradId = `lg_${idx}_${sizePx}`;
+      const fontSize = initials.length >= 2 ? 38 : 46;
+
+      let shapeMarkup = `<circle cx="50" cy="50" r="46" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      if (st.shape === 'rounded') {
+        shapeMarkup = `<rect x="4" y="4" width="92" height="92" rx="22" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'double-circle') {
+        shapeMarkup = `<circle cx="50" cy="50" r="46" fill="url(#${gradId})" /><circle cx="50" cy="50" r="40" fill="none" stroke="${st.ring}" stroke-width="2" />`;
+      } else if (st.shape === 'shield') {
+        shapeMarkup = `<path d="M50 5 L90 20 V48 C90 73 72 89 50 96 C28 89 10 73 10 48 V20 Z" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      } else if (st.shape === 'hexagon') {
+        shapeMarkup = `<polygon points="50,4 91,27 91,73 50,96 9,73 9,27" fill="url(#${gradId})" stroke="${st.ring}" stroke-width="2.5" />`;
+      }
+
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="${sizePx}" height="${sizePx}" style="display:block;flex-shrink:0;">
+        <defs>
+          <linearGradient id="${gradId}" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${c1}" />
+            <stop offset="100%" stop-color="${c2}" />
+          </linearGradient>
+        </defs>
+        ${shapeMarkup}
+        <text x="50" y="53" text-anchor="middle" dominant-baseline="central" fill="${st.fg}" font-family="Cinzel, Georgia, serif" font-weight="800" font-size="${fontSize}" letter-spacing="1">${initials}</text>
+      </svg>`;
+    }
+
+    function syncNoLogoUI() {
+      const hasUpload = !!state.logoDataUrl;
+      const mode = state.noLogoMode || 'placeholder';
+      const noLogoWrap = document.getElementById('noLogoOptionsWrapper');
+      const randBtn = document.getElementById('randomizeInitialsBtn');
+      const thumb = document.getElementById('logoThumb');
+      const thumbInitials = document.getElementById('logoThumbInitials');
+      const thumbIcon = document.getElementById('logoPlaceholderIcon');
+      const toggleBtn = document.getElementById('logoAdjustToggleBtn');
+      const controls = document.getElementById('logoControlsWrapper');
+
+      if (noLogoWrap) {
+        noLogoWrap.classList.toggle('hidden', hasUpload);
+      }
+
+      ['placeholder', 'initials', 'hide'].forEach(m => {
+        const btn = document.getElementById('noLogoBtn_' + m);
+        if (!btn) return;
+        if (m === mode) {
+          btn.className = 'py-1.5 px-2 text-center rounded-lg border font-semibold transition bg-indigo-50 border-indigo-400 text-indigo-700 shadow-2xs inline-flex items-center justify-center gap-1';
+        } else {
+          btn.className = 'py-1.5 px-2 text-center rounded-lg border font-medium transition bg-white border-slate-200 text-slate-700 hover:bg-slate-100 inline-flex items-center justify-center gap-1';
+        }
+      });
+
+      if (randBtn) {
+        randBtn.classList.toggle('hidden', hasUpload || mode !== 'initials');
+      }
+
+      if (hasUpload) {
+        if (thumbInitials) {
+          thumbInitials.innerHTML = '';
+          thumbInitials.classList.add('hidden');
+        }
+        if (thumb) thumb.classList.remove('hidden');
+        if (thumbIcon) thumbIcon.classList.add('hidden');
+        if (toggleBtn) toggleBtn.classList.remove('hidden');
+      } else if (mode === 'initials') {
+        const firmVal = document.getElementById('firmNameInput') ? document.getElementById('firmNameInput').value : state.firmName;
+        if (thumb) thumb.classList.add('hidden');
+        if (thumbIcon) thumbIcon.classList.add('hidden');
+        if (thumbInitials) {
+          thumbInitials.innerHTML = buildInitialsLogoSvg(getFirmInitials(firmVal), state.logoInitialsStyle, 44);
+          thumbInitials.classList.remove('hidden');
+        }
+        if (toggleBtn) toggleBtn.classList.remove('hidden');
+      } else {
+        if (thumb) thumb.classList.add('hidden');
+        if (thumbInitials) {
+          thumbInitials.innerHTML = '';
+          thumbInitials.classList.add('hidden');
+        }
+        if (thumbIcon) thumbIcon.classList.remove('hidden');
+        if (toggleBtn) toggleBtn.classList.add('hidden');
+        if (controls) controls.classList.add('hidden');
+      }
+    }
+
+    function setNoLogoMode(mode) {
+      state.noLogoMode = mode;
+      syncNoLogoUI();
+      updatePreview();
+    }
+
+    function randomizeInitialsLogo() {
+      state.noLogoMode = 'initials';
+      const total = INITIALS_LOGO_STYLES.length;
+      let next = Math.floor(Math.random() * total);
+      if (total > 1 && next === (state.logoInitialsStyle || 0)) {
+        next = (next + 1) % total;
+      }
+      state.logoInitialsStyle = next;
+      syncNoLogoUI();
+      updatePreview();
+    }
+
     function handleLogoUpload(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -2679,17 +2960,13 @@
       reader.onload = function(e) {
         state.logoDataUrl = e.target.result;
         const thumb = document.getElementById('logoThumb');
-        const thumbIcon = document.getElementById('logoPlaceholderIcon');
         if (thumb) {
           thumb.src = state.logoDataUrl;
-          thumb.classList.remove('hidden');
         }
-        if (thumbIcon) thumbIcon.classList.add('hidden');
+        syncNoLogoUI();
         
         const controls = document.getElementById('logoControlsWrapper');
         if (controls) controls.classList.remove('hidden');
-        const toggleBtn = document.getElementById('logoAdjustToggleBtn');
-        if (toggleBtn) toggleBtn.classList.remove('hidden');
 
         // Dynamically auto-adjust based on natural image aspect ratio so it is never cut off
         const img = new Image();
@@ -2715,18 +2992,8 @@
       state.logoDataUrl = null;
       document.getElementById('logoInput').value = '';
       const thumb = document.getElementById('logoThumb');
-      const thumbIcon = document.getElementById('logoPlaceholderIcon');
-      if (thumb) {
-        thumb.src = '';
-        thumb.classList.add('hidden');
-      }
-      if (thumbIcon) thumbIcon.classList.remove('hidden');
-      
-      const controls = document.getElementById('logoControlsWrapper');
-      if (controls) controls.classList.add('hidden');
-      const toggleBtn = document.getElementById('logoAdjustToggleBtn');
-      if (toggleBtn) toggleBtn.classList.add('hidden');
-
+      if (thumb) thumb.src = '';
+      syncNoLogoUI();
       updatePreview();
     }
 
@@ -2793,6 +3060,250 @@
       img.src = state.logoDataUrl;
     }
 
+    // =========================================================================
+    // PER-SECTION TYPOGRAPHY & FORMATTING
+    // =========================================================================
+
+    function ensureSectionStyles() {
+      if (!state.sectionStyles || typeof state.sectionStyles !== 'object') {
+        state.sectionStyles = createDefaultSectionStyles();
+      }
+      SECTION_STYLE_KEYS.forEach(k => {
+        if (!state.sectionStyles[k]) {
+          state.sectionStyles[k] = { size: '', bold: 'auto', italic: false, underline: false, transform: 'auto', align: 'auto', tracking: 'auto', font: 'inherit', color: '' };
+        }
+      });
+    }
+
+    function toggleSectionTypographyPanel() {
+      const panel = document.getElementById('sectionTypographyPanel');
+      const chev = document.getElementById('secTypographyChevron');
+      if (!panel) return;
+      panel.classList.toggle('hidden');
+      if (chev) {
+        chev.style.transform = panel.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+      }
+      if (!panel.classList.contains('hidden')) {
+        populateSectionFontOptions();
+        loadSectionFormatUI();
+      }
+    }
+
+    function populateSectionFontOptions() {
+      const src = document.getElementById('fontFamilySelect');
+      const dst = document.getElementById('secFontSelect');
+      if (!src || !dst) return;
+      const curVal = dst.value || 'inherit';
+      dst.innerHTML = '<option value="inherit">Document Font (Default)</option>';
+      Object.keys(GOOGLE_FONTS_REGISTRY).forEach(fontName => {
+        const opt = document.createElement('option');
+        opt.value = fontName;
+        opt.textContent = fontName;
+        opt.style.fontFamily = GOOGLE_FONTS_REGISTRY[fontName].family;
+        dst.appendChild(opt);
+      });
+      dst.value = curVal;
+    }
+
+    function isSectionCustomized(cfg) {
+      if (!cfg) return false;
+      return Boolean(
+        cfg.size ||
+        (cfg.bold && cfg.bold !== 'auto') ||
+        cfg.italic ||
+        cfg.underline ||
+        (cfg.transform && cfg.transform !== 'auto') ||
+        (cfg.align && cfg.align !== 'auto') ||
+        (cfg.tracking && cfg.tracking !== 'auto') ||
+        (cfg.font && cfg.font !== 'inherit') ||
+        cfg.color
+      );
+    }
+
+    function updateSectionCustomBadge() {
+      ensureSectionStyles();
+      const badge = document.getElementById('secCustomCountBadge');
+      if (!badge) return;
+      const count = SECTION_STYLE_KEYS.filter(k => isSectionCustomized(state.sectionStyles[k])).length;
+      if (count === 0) {
+        badge.textContent = 'Auto';
+        badge.className = 'text-[10px] font-semibold px-1.5 py-0.5 rounded bg-white border border-indigo-200 text-slate-500';
+      } else {
+        badge.textContent = `${count} Custom`;
+        badge.className = 'text-[10px] font-bold px-1.5 py-0.5 rounded bg-indigo-600 text-white';
+      }
+    }
+
+    function loadSectionFormatUI(targetKey) {
+      ensureSectionStyles();
+      const sel = document.getElementById('secFormatTarget');
+      const key = targetKey || (sel ? sel.value : 'firmName');
+      if (sel && targetKey) sel.value = targetKey;
+      const cfg = state.sectionStyles[key];
+
+      const sizeRange = document.getElementById('secSizeRange');
+      const sizeVal = document.getElementById('secSizeVal');
+      if (sizeRange) sizeRange.value = cfg.size || 16;
+      if (sizeVal) sizeVal.textContent = cfg.size ? `${cfg.size}px` : 'Auto';
+
+      const boldBtn = document.getElementById('secBoldBtn');
+      if (boldBtn) {
+        if (cfg.bold === 'bold') {
+          boldBtn.className = 'flex-1 py-1 text-[11px] rounded border border-indigo-500 bg-indigo-600 text-white font-extrabold shadow-2xs transition';
+          boldBtn.textContent = 'B';
+        } else if (cfg.bold === 'normal') {
+          boldBtn.className = 'flex-1 py-1 text-[11px] rounded border border-amber-400 bg-amber-50 text-amber-800 font-normal transition';
+          boldBtn.textContent = 'Reg';
+        } else {
+          boldBtn.className = 'flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 font-bold hover:bg-slate-50 transition';
+          boldBtn.textContent = 'B';
+        }
+      }
+
+      const italicBtn = document.getElementById('secItalicBtn');
+      if (italicBtn) {
+        italicBtn.className = cfg.italic
+          ? 'flex-1 py-1 text-[11px] rounded border border-indigo-500 bg-indigo-600 text-white italic font-serif shadow-2xs transition'
+          : 'flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 italic font-serif hover:bg-slate-50 transition';
+      }
+
+      const underlineBtn = document.getElementById('secUnderlineBtn');
+      if (underlineBtn) {
+        underlineBtn.className = cfg.underline
+          ? 'flex-1 py-1 text-[11px] rounded border border-indigo-500 bg-indigo-600 text-white underline shadow-2xs transition'
+          : 'flex-1 py-1 text-[11px] rounded border border-slate-200 bg-white text-slate-700 underline hover:bg-slate-50 transition';
+      }
+
+      ['auto', 'left', 'center', 'right'].forEach(a => {
+        const btn = document.getElementById('secAlign_' + a);
+        if (!btn) return;
+        const active = (cfg.align || 'auto') === a;
+        btn.className = active
+          ? 'py-1 rounded border border-indigo-400 bg-indigo-50 text-indigo-700 font-semibold'
+          : 'py-1 rounded border border-slate-200 bg-white text-slate-700 hover:bg-slate-50';
+      });
+
+      const trSel = document.getElementById('secTransformSelect');
+      if (trSel) trSel.value = cfg.transform || 'auto';
+
+      const tkSel = document.getElementById('secTrackingSelect');
+      if (tkSel) tkSel.value = cfg.tracking || 'auto';
+
+      const fontSel = document.getElementById('secFontSelect');
+      if (fontSel) fontSel.value = cfg.font || 'inherit';
+
+      const colorInp = document.getElementById('secColorInput');
+      if (colorInp) colorInp.value = cfg.color || state.colorText || '#0f172a';
+
+      updateSectionCustomBadge();
+    }
+
+    function updateSectionProp(prop, val) {
+      ensureSectionStyles();
+      const sel = document.getElementById('secFormatTarget');
+      const key = sel ? sel.value : 'firmName';
+      state.sectionStyles[key][prop] = val;
+      if (prop === 'font' && val && val !== 'inherit') {
+        if (!GOOGLE_FONTS_REGISTRY[val]) {
+          loadGoogleFont(val);
+        }
+      }
+      loadSectionFormatUI(key);
+      applySectionTypographyCss();
+    }
+
+    function toggleSectionProp(prop) {
+      ensureSectionStyles();
+      const sel = document.getElementById('secFormatTarget');
+      const key = sel ? sel.value : 'firmName';
+      state.sectionStyles[key][prop] = !state.sectionStyles[key][prop];
+      loadSectionFormatUI(key);
+      applySectionTypographyCss();
+    }
+
+    function cycleSectionBold() {
+      ensureSectionStyles();
+      const sel = document.getElementById('secFormatTarget');
+      const key = sel ? sel.value : 'firmName';
+      const cur = state.sectionStyles[key].bold || 'auto';
+      const next = cur === 'auto' ? 'bold' : (cur === 'bold' ? 'normal' : 'auto');
+      state.sectionStyles[key].bold = next;
+      loadSectionFormatUI(key);
+      applySectionTypographyCss();
+    }
+
+    function resetSectionFormat() {
+      ensureSectionStyles();
+      const sel = document.getElementById('secFormatTarget');
+      const key = sel ? sel.value : 'firmName';
+      state.sectionStyles[key] = { size: '', bold: 'auto', italic: false, underline: false, transform: 'auto', align: 'auto', tracking: 'auto', font: 'inherit', color: '' };
+      loadSectionFormatUI(key);
+      applySectionTypographyCss();
+    }
+
+    function resetAllSectionFormats() {
+      state.sectionStyles = createDefaultSectionStyles();
+      loadSectionFormatUI();
+      applySectionTypographyCss();
+    }
+
+    function applySectionTypographyCss() {
+      ensureSectionStyles();
+      let styleEl = document.getElementById('sectionTypographyStyle');
+      if (!styleEl) {
+        styleEl = document.createElement('style');
+        styleEl.id = 'sectionTypographyStyle';
+        document.head.appendChild(styleEl);
+      }
+
+      let cssRules = '';
+      SECTION_STYLE_KEYS.forEach(key => {
+        const cfg = state.sectionStyles[key];
+        const selector = SECTION_SELECTOR_MAP[key];
+        if (!cfg || !selector || !isSectionCustomized(cfg)) return;
+
+        const decls = [];
+        if (cfg.size) decls.push(`font-size: ${cfg.size}px !important; line-height: 1.35 !important;`);
+        if (cfg.bold === 'bold') decls.push(`font-weight: 800 !important;`);
+        else if (cfg.bold === 'normal') decls.push(`font-weight: 400 !important;`);
+        if (cfg.italic) decls.push(`font-style: italic !important;`);
+        if (cfg.underline) decls.push(`text-decoration: underline !important;`);
+        if (cfg.transform && cfg.transform !== 'auto') decls.push(`text-transform: ${cfg.transform} !important;`);
+        if (cfg.align && cfg.align !== 'auto') decls.push(`text-align: ${cfg.align} !important;`);
+        if (cfg.tracking && cfg.tracking !== 'auto') decls.push(`letter-spacing: ${cfg.tracking} !important;`);
+        if (cfg.color) decls.push(`color: ${cfg.color} !important;`);
+        if (cfg.font && cfg.font !== 'inherit') {
+          let fontObj = GOOGLE_FONTS_REGISTRY[cfg.font];
+          if (!fontObj) {
+            loadGoogleFont(cfg.font);
+            fontObj = { family: `'${cfg.font}', sans-serif`, type: 'sans' };
+          }
+          const indic = fontObj.type === 'serif'
+            ? "'Noto Serif Gujarati', 'Noto Serif Devanagari', serif"
+            : (fontObj.type === 'mono' ? 'monospace' : "'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif");
+          decls.push(`font-family: ${fontObj.family}, ${indic} !important;`);
+        }
+
+        if (decls.length > 0) {
+          cssRules += `${selector} { ${decls.join(' ')} }\n`;
+          // Also apply font-size / weight / style / color to nested strong/span children
+          if (key === 'parties' || key === 'firmName' || key === 'docTitle') {
+            const childDecls = [];
+            if (cfg.size) childDecls.push(`font-size: inherit !important;`);
+            if (cfg.bold === 'normal') childDecls.push(`font-weight: 400 !important;`);
+            if (cfg.bold === 'bold') childDecls.push(`font-weight: 800 !important;`);
+            if (cfg.color) childDecls.push(`color: ${cfg.color} !important;`);
+            if (childDecls.length > 0) {
+              cssRules += `${selector} strong, ${selector} span:not(.preview-placeholder) { ${childDecls.join(' ')} }\n`;
+            }
+          }
+        }
+      });
+
+      styleEl.textContent = cssRules;
+      updateSectionCustomBadge();
+    }
+
     function resetDefaults() {
       state = {
         lang: "en",
@@ -2829,6 +3340,9 @@
         logoDataUrl: null,
         logoSize: 70,
         logoShape: "original",
+        noLogoMode: "placeholder",
+        logoInitialsStyle: 0,
+        sectionStyles: createDefaultSectionStyles(),
         pageSize: "a4",
         pageOrientation: "portrait"
       };
@@ -2886,11 +3400,10 @@
         document.getElementById('logoSizeVal').textContent = (state.logoSize || 70) + 'px';
       }
       setLogoShape(state.logoShape || 'original');
+      syncNoLogoUI();
       if (state.logoDataUrl) {
         const controls = document.getElementById('logoControlsWrapper');
         if (controls) controls.classList.remove('hidden');
-        const toggleBtn = document.getElementById('logoAdjustToggleBtn');
-        if (toggleBtn) toggleBtn.classList.remove('hidden');
       }
       if (document.getElementById('fontFamilySelect')) {
         document.getElementById('fontFamilySelect').value = state.fontFamily || 'Inter';
@@ -2915,6 +3428,9 @@
 
       renderDynamicInputs();
       toggleModeViews(state.docPreset === "PARTNERSHIP DEED");
+      populateSectionFontOptions();
+      loadSectionFormatUI();
+      applySectionTypographyCss();
       updatePreview();
     }
 
@@ -2927,20 +3443,28 @@
         const ph = i18n[state.lang] || i18n.en;
 
         const firmName = document.getElementById('firmNameInput') ? document.getElementById('firmNameInput').value.trim() : '';
-        const firmAddress = document.getElementById('firmAddressInput') ? document.getElementById('firmAddressInput').value.trim() : '';
-        const docTitle = (document.getElementById('docTitleInput') && document.getElementById('docTitleInput').value.trim()) ? document.getElementById('docTitleInput').value.trim() : ph.docTitle;
+        const firmAddressRaw = document.getElementById('firmAddressInput') ? document.getElementById('firmAddressInput').value.trim() : '';
+        const firmAddress = firmAddressRaw ? `<span class="sec-firm-address block">${firmAddressRaw}</span>` : '';
+        const docTitleRaw = (document.getElementById('docTitleInput') && document.getElementById('docTitleInput').value.trim()) ? document.getElementById('docTitleInput').value.trim() : ph.docTitle;
+        const docTitle = `<span class="sec-doc-title block">${docTitleRaw}</span>`;
         const unitNumber = document.getElementById('unitNumberInput') ? document.getElementById('unitNumberInput').value.trim() : '';
-        const deedNoLabel = (document.getElementById('deedNoLabelInput') && document.getElementById('deedNoLabelInput').value.trim()) ? document.getElementById('deedNoLabelInput').value.trim() : "DOCUMENT NO.";
+        const deedNoLabelRaw = (document.getElementById('deedNoLabelInput') && document.getElementById('deedNoLabelInput').value.trim()) ? document.getElementById('deedNoLabelInput').value.trim() : "DOCUMENT NO.";
+        const deedNoLabel = `<span class="sec-label">${deedNoLabelRaw}</span>`;
         const deedNo = document.getElementById('deedNoInput') ? document.getElementById('deedNoInput').value.trim() : '';
         const deedNoBlank = `<span class="inline-block min-w-[15ch]">&nbsp;</span>`;
         const deedNoInline = deedNo ? `<strong>${deedNo}</strong>` : deedNoBlank;
-        const dateLabel = (document.getElementById('dateLabelInput') && document.getElementById('dateLabelInput').value.trim()) ? document.getElementById('dateLabelInput').value.trim() : "Date";
+        const dateLabelRaw = (document.getElementById('dateLabelInput') && document.getElementById('dateLabelInput').value.trim()) ? document.getElementById('dateLabelInput').value.trim() : "Date";
+        const dateLabel = `<span class="sec-label">${dateLabelRaw}</span>`;
         const rawDate = document.getElementById('dateInput') ? document.getElementById('dateInput').value : '';
         const formattedDate = formatDateString(rawDate);
-        const propLabel = (document.getElementById('propertyDescLabelInput') && document.getElementById('propertyDescLabelInput').value.trim()) ? document.getElementById('propertyDescLabelInput').value.trim() : "Property Description";
-        const propDesc = document.getElementById('propertyDescInput') ? document.getElementById('propertyDescInput').value.trim() : '';
-        const remarks = document.getElementById('remarksInput') ? document.getElementById('remarksInput').value.trim() : '';
-        const remarksLabel = (document.getElementById('remarksLabelInput') && document.getElementById('remarksLabelInput').value.trim()) ? document.getElementById('remarksLabelInput').value.trim() : "Remarks / Note";
+        const propLabelRaw = (document.getElementById('propertyDescLabelInput') && document.getElementById('propertyDescLabelInput').value.trim()) ? document.getElementById('propertyDescLabelInput').value.trim() : "Property Description";
+        const propLabel = `<span class="sec-label">${propLabelRaw}</span>`;
+        const propDescRaw = document.getElementById('propertyDescInput') ? document.getElementById('propertyDescInput').value.trim() : '';
+        const propDesc = propDescRaw ? `<span class="sec-prop block w-full">${propDescRaw}</span>` : '';
+        const remarksRaw = document.getElementById('remarksInput') ? document.getElementById('remarksInput').value.trim() : '';
+        const remarks = remarksRaw ? `<span class="sec-remarks w-full">${remarksRaw}</span>` : '';
+        const remarksLabelRaw = (document.getElementById('remarksLabelInput') && document.getElementById('remarksLabelInput').value.trim()) ? document.getElementById('remarksLabelInput').value.trim() : "Remarks / Note";
+        const remarksLabel = `<span class="sec-label">${remarksLabelRaw}</span>`;
 
         const isPartnership = state.docPreset === "PARTNERSHIP DEED";
         const firstPartyLabel = (document.getElementById('firstPartyLabelInput') && document.getElementById('firstPartyLabelInput').value.trim()) ? document.getElementById('firstPartyLabelInput').value.trim() : ph.firstPartyLabel;
@@ -2957,22 +3481,32 @@
         const logoShapeClass = state.logoShape ? `logo-shape-${state.logoShape}` : 'logo-shape-original';
         const logoMaxW = Math.max(160, Math.round(logoSize * 3.2));
 
-        const logoHtml = state.logoDataUrl 
-          ? `<div class="logo-bounded-box ${logoShapeClass}" style="--logo-max-h: ${logoSize}px; --logo-max-w: ${logoMaxW}px;">
+        let logoHtml = '';
+        if (state.logoDataUrl) {
+          logoHtml = `<div class="logo-bounded-box ${logoShapeClass}" style="--logo-max-h: ${logoSize}px; --logo-max-w: ${logoMaxW}px;">
                <img src="${state.logoDataUrl}" alt="Firm Logo" style="max-height: ${logoSize}px; max-width: ${logoMaxW}px; width: auto; height: auto; object-fit: contain;">
-             </div>`
-          : `<div class="logo-bounded-box border-2 border-slate-700 rounded-full w-12 h-12 p-1 text-center shrink-0"><span class="font-cinzel text-[9px] font-bold">LOGO</span></div>`;
+             </div>`;
+        } else if (state.noLogoMode === 'initials') {
+          const initialsSvg = buildInitialsLogoSvg(getFirmInitials(firmName), state.logoInitialsStyle, logoSize);
+          logoHtml = `<div class="logo-bounded-box ${logoShapeClass}" style="--logo-max-h: ${logoSize}px; --logo-max-w: ${logoMaxW}px;">${initialsSvg}</div>`;
+          const thumbInitials = document.getElementById('logoThumbInitials');
+          if (thumbInitials && !thumbInitials.classList.contains('hidden')) {
+            thumbInitials.innerHTML = buildInitialsLogoSvg(getFirmInitials(firmName), state.logoInitialsStyle, 44);
+          }
+        } else if (state.noLogoMode !== 'hide') {
+          logoHtml = `<div class="logo-bounded-box border-2 border-slate-700 rounded-full w-12 h-12 p-1 text-center shrink-0"><span class="font-cinzel text-[9px] font-bold">LOGO</span></div>`;
+        }
 
         function renderPartiesList(items, placeholderText) {
-          if (items.length === 0) return `<span class="preview-placeholder">${placeholderText}</span>`;
-          if (items.length === 1) return `<span>${items[0]}</span>`;
-          return items.map((it, idx) => `<div><span class="text-xs text-slate-400 mr-2 font-mono">${idx+1}.</span><strong>${it}</strong></div>`).join('');
+          if (items.length === 0) return `<div class="sec-parties"><span class="preview-placeholder">${placeholderText}</span></div>`;
+          if (items.length === 1) return `<div class="sec-parties"><span>${items[0]}</span></div>`;
+          return `<div class="sec-parties">${items.map((it, idx) => `<div><span class="text-xs text-slate-400 mr-2 font-mono">${idx+1}.</span><strong>${it}</strong></div>`).join('')}</div>`;
         }
 
         const p1Html = isPartnership ? renderPartiesList(partners, ph.phPartner) : renderPartiesList(sellers, ph.phSeller);
         const p2Html = isPartnership ? renderPartiesList(signAuths, ph.phSignAuth) : renderPartiesList(purchasers, ph.phPurchaser);
-        const p1Title = isPartnership ? partnersLabel : firstPartyLabel;
-        const p2Title = isPartnership ? signAuthLabel : secondPartyLabel;
+        const p1Title = `<span class="sec-label">${isPartnership ? partnersLabel : firstPartyLabel}</span>`;
+        const p2Title = `<span class="sec-label">${isPartnership ? signAuthLabel : secondPartyLabel}</span>`;
 
         const target = document.getElementById('printArea');
         if (!target) return;
@@ -2990,9 +3524,7 @@
               <div class="frame-inner p-6 sm:p-7 h-full flex flex-col justify-start bg-white" style="border-color: ${state.colorAccent};">
                 <div>
                   <div class="flex items-center justify-between border-b-2 pb-5 mb-5 gap-4" style="border-color: ${state.colorAccent};">
-                    <div class="flex items-center justify-start shrink-0">
-                      ${logoHtml}
-                    </div>
+                    ${logoHtml ? `<div class="flex items-center justify-start shrink-0">${logoHtml}</div>` : ''}
                     <div class="flex-1 text-right">
                       <h2 class="text-xl sm:text-2xl font-extrabold tracking-tight uppercase font-serif-title leading-snug min-h-[28px]" style="color: ${state.colorText};">
                         ${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}
@@ -3086,7 +3618,7 @@
                 <div class="mt-4 text-center flex flex-col items-center">
                   <div class="w-full max-w-md border-2 rounded-xl p-3.5 shadow-sm bg-slate-50/50" style="border-color: ${state.colorAccent};">
                     <div class="flex items-center justify-center gap-3">
-                      <div class="shrink-0">${logoHtml}</div>
+                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                       <div class="text-left overflow-hidden">
                         <h2 class="text-xl font-black tracking-tight uppercase truncate" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                         <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
@@ -3142,9 +3674,7 @@
           target.innerHTML = `
             <div class="w-64 p-7 flex flex-col justify-between shrink-0" style="background-color: ${state.colorAccent}; color: #ffffff;">
               <div>
-                <div class="w-full bg-white/10 rounded-2xl flex items-center justify-center p-3 mb-5 border border-white/20">
-                  ${logoHtml}
-                </div>
+                ${logoHtml ? `<div class="w-full bg-white/10 rounded-2xl flex items-center justify-center p-3 mb-5 border border-white/20">${logoHtml}</div>` : ''}
                 <h2 class="text-lg font-extrabold uppercase tracking-tight text-white leading-snug">${firmName || `<span class="text-slate-300 font-normal italic text-xs">${ph.phFirmName}</span>`}</h2>
                 <div class="w-10 h-1 bg-white/40 my-3"></div>
                 <p class="text-xs text-white/80 leading-relaxed">${firmAddress || `<span class="text-white/60 italic">${ph.phFirmAddress}</span>`}</p>
@@ -3189,7 +3719,7 @@
                 <div>
                   <div class="flex items-center justify-between border-b-2 pb-4 mb-5" style="border-color: ${state.colorAccent};">
                     <div class="flex items-center gap-3">
-                      <div class="shrink-0">${logoHtml}</div>
+                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                       <div>
                         <h2 class="text-lg font-bold uppercase">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                         <p class="text-xs text-slate-600 max-w-sm">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
@@ -3231,7 +3761,7 @@
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
               <div class="frame-inner p-7 h-full flex flex-col justify-between text-center bg-white" style="border-color: ${state.colorAccent};">
                 <div class="flex flex-col items-center">
-                  <div class="mb-2">${logoHtml}</div>
+                  ${logoHtml ? `<div class="mb-2">${logoHtml}</div>` : ''}
                   <h2 class="text-xl font-black uppercase tracking-wider font-serif-title" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                   <p class="text-xs text-slate-600 max-w-md mt-0.5 pb-3 border-b border-slate-300">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                 </div>
@@ -3277,7 +3807,7 @@
                   <h2 class="text-xl font-black uppercase tracking-tight">${firmName || `<span class="text-slate-300 font-normal italic text-xs">${ph.phFirmName}</span>`}</h2>
                   <p class="text-xs text-slate-200 mt-0.5 max-w-sm">${firmAddress || `<span class="text-slate-300 italic">${ph.phFirmAddress}</span>`}</p>
                 </div>
-                <div class="bg-white/10 rounded-xl p-1.5 border border-white/20 shrink-0">${logoHtml}</div>
+                ${logoHtml ? `<div class="bg-white/10 rounded-xl p-1.5 border border-white/20 shrink-0">${logoHtml}</div>` : ''}
               </div>
               <div class="px-8 py-2.5 flex justify-between items-center shadow-md bg-slate-900 text-white">
                 <h1 class="text-lg font-bold uppercase tracking-wider font-cinzel">${docTitle}</h1>
@@ -3318,12 +3848,12 @@
                 <div class="text-center">
                   <div class="text-[10px] uppercase tracking-[0.25em] font-bold mb-1" style="color: ${state.colorAccent};">• OFFICIAL DEED TITLE SHEET •</div>
                   <div class="border-y-2 py-2.5 flex items-center justify-between gap-3" style="border-color: ${state.colorAccent};">
-                    <div class="shrink-0">${logoHtml}</div>
+                    ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                     <div class="flex-1 text-center">
                       <h2 class="text-lg font-bold uppercase font-cinzel">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                       <p class="text-[10px] text-slate-600 mt-0.5">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                     </div>
-                    <div class="w-12 shrink-0"></div>
+                    ${logoHtml ? `<div class="w-12 shrink-0"></div>` : ''}
                   </div>
                 </div>
                 <div class="my-3 text-center">
@@ -3362,7 +3892,7 @@
                 <div>
                   <div class="rounded-xl p-4 shadow-2xs border flex items-center justify-between gap-3 mb-4" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <div class="flex items-center gap-3">
-                      <div class="shrink-0">${logoHtml}</div>
+                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                       <div>
                         <h2 class="text-lg font-extrabold uppercase">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                         <p class="text-xs text-slate-600 max-w-sm">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
@@ -3418,7 +3948,7 @@
                       <h2 class="text-xl font-black uppercase tracking-tight">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                       <p class="text-xs text-slate-600 mt-0.5">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                     </div>
-                    <div class="shrink-0">${logoHtml}</div>
+                    ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                   </div>
                   <div class="flex justify-between items-baseline mb-5 border-b pb-2.5" style="border-color: ${state.colorAccent};">
                     <h1 class="text-xl font-black uppercase tracking-wide font-cinzel" style="color: ${state.colorAccent};">${docTitle}</h1>
@@ -3455,7 +3985,7 @@
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
               <div class="frame-inner p-6 h-full flex flex-col justify-between bg-white relative" style="border-color: ${state.colorAccent};">
                 <div class="text-center">
-                  <div class="mx-auto mb-1 flex items-center justify-center">${logoHtml}</div>
+                  ${logoHtml ? `<div class="mx-auto mb-1 flex items-center justify-center">${logoHtml}</div>` : ''}
                   <h2 class="text-lg font-bold uppercase tracking-wider font-serif-title" style="color: ${state.colorAccent};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                   <p class="text-xs text-slate-600 mt-0.5">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                   <div class="my-4">
@@ -3499,7 +4029,7 @@
                       <h2 class="text-2xl font-black uppercase tracking-tighter leading-none">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                       <p class="text-xs text-slate-500 mt-1.5 max-w-sm leading-relaxed">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                     </div>
-                    <div class="shrink-0">${logoHtml}</div>
+                    ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
                   </div>
                   <div class="mb-7">
                     <span class="text-[9px] font-mono tracking-widest text-slate-400 block mb-1">INDEX SHEET</span>
@@ -3541,7 +4071,7 @@
             <div class="${frameClass} h-full flex flex-col" style="border-color: ${state.colorAccent};">
               <div class="frame-inner p-6 h-full flex flex-col justify-between rounded-xl bg-white" style="border-color: ${state.colorAccent};">
                 <div class="text-center">
-                  <div class="mb-2 flex justify-center">${logoHtml}</div>
+                  ${logoHtml ? `<div class="mb-2 flex justify-center">${logoHtml}</div>` : ''}
                   <h2 class="text-xl font-black uppercase tracking-wide font-serif-title" style="color: ${state.colorAccent};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
                   <p class="text-xs text-slate-600 mt-0.5 pb-2 border-b max-w-sm mx-auto" style="border-color: ${state.colorAccent};">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
                   <div class="my-4">
