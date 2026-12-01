@@ -3437,7 +3437,8 @@
           else if (cfg.bold === 'bold') childDecls.push(`font-weight: 800 !important;`);
           if (cfg.color) childDecls.push(`color: ${cfg.color} !important;`);
           if (childDecls.length > 0) {
-            cssRules += `${selector} * { ${childDecls.join(' ')} }\n`;
+            const childSelector = selector.split(',').map(s => `${s.trim()} *`).join(', ');
+            cssRules += `${childSelector} { ${childDecls.join(' ')} }\n`;
           }
 
           // Parent flex/container alignment support
@@ -3777,17 +3778,9 @@
                 </div>
 
                 <div class="mt-4 text-center flex flex-col items-center">
-                  <div class="w-full max-w-md border-2 rounded-xl p-3.5 shadow-sm bg-slate-50/50" style="border-color: ${state.colorAccent};">
-                    <div class="flex items-center justify-center gap-3">
-                      ${logoHtml ? `<div class="shrink-0">${logoHtml}</div>` : ''}
-                      <div class="text-left overflow-hidden">
-                        <h2 class="text-xl font-black tracking-tight uppercase truncate" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
-                        <p class="text-[11px] text-slate-600 line-clamp-2 mt-0.5">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
-                      </div>
-                    </div>
-                  </div>
+                  ${logoHtml ? `<div class="mb-3 flex justify-center">${logoHtml}</div>` : ''}
 
-                  <div class="mt-5 border-2 rounded-xl px-8 py-1.5 inline-block shadow-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
+                  <div class="border-2 rounded-xl px-8 py-1.5 inline-block shadow-xs" style="border-color: ${state.colorAccent}; background-color: ${state.colorBg};">
                     <h1 class="text-xl font-black tracking-widest uppercase" style="color: ${state.colorAccent};">${docTitle}</h1>
                   </div>
                 </div>
@@ -3822,8 +3815,11 @@
                 ` : ''}
               </div>
 
-              <div class="text-center pt-2">
-                <span class="text-xs uppercase tracking-widest font-bold" style="color: ${state.colorAccent};">${firmName || ''}</span>
+              <div class="pt-4 flex justify-center">
+                <div class="w-full max-w-md border-2 rounded-xl px-4 py-3 shadow-sm bg-slate-50/50 text-center" style="border-color: ${state.colorAccent};">
+                  <h2 class="text-lg font-black tracking-tight uppercase" style="color: ${state.colorText};">${firmName || `<span class="preview-placeholder">${ph.phFirmName}</span>`}</h2>
+                  <p class="text-[11px] text-slate-600 mt-0.5 whitespace-pre-line">${firmAddress || `<span class="preview-placeholder">${ph.phFirmAddress}</span>`}</p>
+                </div>
               </div>
             </div>
           `;
